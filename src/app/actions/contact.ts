@@ -1,38 +1,9 @@
 'use server';
 
-import { Resend } from 'resend';
 import { contactSchema } from '@/lib/validation';
 import type { ContactState } from '@/lib/contact-form';
+import { escapeHtml, sendToPractice, verifyTurnstile } from '@/lib/mail';
 import { site } from '@/content/site';
-
-const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-
-async function verifyTurnstile(token: string | null): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-
-  // No secret configured (local dev, preview before keys land) — skip the check
-  // rather than blocking every submission. Production sets the variable.
-  if (!secret) return true;
-  if (!token) return false;
-
-  const response = await fetch(TURNSTILE_VERIFY_URL, {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ secret, response: token }),
-  });
-
-  if (!response.ok) return false;
-  const result = (await response.json()) as { success: boolean };
-  return result.success;
-}
-
-function escapeHtml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 export async function submitContact(
   _previous: ContactState,
@@ -73,45 +44,24 @@ export async function submitContact(
     };
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error('submitContact: RESEND_API_KEY is not configured');
-    return {
-      status: 'error',
-      message: `Nie udało się wysłać wiadomości. Zadzwoń do nas: ${site.phone}.`,
-    };
-  }
-
   const { name, email, phone, subject, message } = parsed.data;
   const isOnline = subject === 'on-line';
 
-  try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM_EMAIL ?? 'Formularz <formularz@wdobrejformie.net>',
-      to: site.email,
-      replyTo: email,
-      subject: `${isOnline ? '[ON-LINE] ' : ''}${subject} — ${name}`,
-      html: `
-        <h2>Nowa wiadomość z formularza</h2>
-        <p><strong>Imię i nazwisko:</strong> ${escapeHtml(name)}</p>
-        <p><strong>E-mail:</strong> ${escapeHtml(email)}</p>
-        ${phone ? `<p><strong>Telefon:</strong> ${escapeHtml(phone)}</p>` : ''}
-        <p><strong>Temat:</strong> ${escapeHtml(subject)}</p>
-        <p><strong>Wiadomość:</strong></p>
-        <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-      `,
-    });
+  const sent = await sendToPractice({
+    replyTo: email,
+    subject: `${isOnline ? '[ON-LINE] ' : ''}${subject} — ${name}`,
+    html: `
+      <h2>Nowa wiadomość z formularza</h2>
+      <p><strong>Imię i nazwisko:</strong> ${escapeHtml(name)}</p>
+      <p><strong>E-mail:</strong> ${escapeHtml(email)}</p>
+      ${phone ? `<p><strong>Telefon:</strong> ${escapeHtml(phone)}</p>` : ''}
+      <p><strong>Temat:</strong> ${escapeHtml(subject)}</p>
+      <p><strong>Wiadomość:</strong></p>
+      <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
+    `,
+  });
 
-    if (error) {
-      console.error('submitContact: Resend rejected the message', error);
-      return {
-        status: 'error',
-        message: `Nie udało się wysłać wiadomości. Zadzwoń do nas: ${site.phone}.`,
-      };
-    }
-  } catch (error) {
-    console.error('submitContact: unexpected failure', error);
+  if (!sent) {
     return {
       status: 'error',
       message: `Nie udało się wysłać wiadomości. Zadzwoń do nas: ${site.phone}.`,

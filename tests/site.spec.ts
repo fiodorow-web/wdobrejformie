@@ -169,6 +169,8 @@ test.describe('contact form', () => {
     await expect(status).toBeVisible();
     await expect(status).toContainText('Popraw zaznaczone pola');
     await expect(page.getByText('Bez zgody nie możemy odpowiedzieć')).toBeVisible();
+    // A refused message must not cost the visitor what they typed.
+    await expect(page.getByLabel('Imię i nazwisko')).toHaveValue('Jan Testowy');
     await expect(page.getByRole('button', { name: 'Wyślij wiadomość' })).toBeVisible();
   });
 });

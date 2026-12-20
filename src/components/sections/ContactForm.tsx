@@ -2,8 +2,8 @@
 
 import Link from 'next/link';
 import Script from 'next/script';
-import { useActionState } from 'react';
-import { useFormStatus } from 'react-dom';
+import { startTransition, useActionState } from 'react';
+import type { FormEvent } from 'react';
 import { Button, Checkbox, Input, Select, Textarea } from '@/components/ds';
 import { submitContact } from '@/app/actions/contact';
 import { contactSubjects } from '@/lib/contact-form';
@@ -12,21 +12,21 @@ import styles from './ContactForm.module.css';
 
 const initialState: ContactState = { status: 'idle' };
 
-function SubmitButton() {
-  const { pending } = useFormStatus();
-  return (
-    <Button type="submit" size="lg" disabled={pending}>
-      {pending ? 'Wysyłanie…' : 'Wyślij wiadomość'}
-    </Button>
-  );
-}
-
 export function ContactForm() {
-  const [state, formAction] = useActionState(submitContact, initialState);
+  const [state, formAction, pending] = useActionState(submitContact, initialState);
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
+  // React empties a form after its `action` runs, even when the server refused
+  // the message. Calling the action by hand keeps what the visitor has typed;
+  // `action` stays for a click that comes before the page has hydrated.
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    startTransition(() => formAction(data));
+  };
+
   return (
-    <form action={formAction} className={styles.form} noValidate>
+    <form action={formAction} onSubmit={onSubmit} className={styles.form} noValidate>
       {/*
         The status region is always in the DOM so assistive tech announces
         changes; role="status" is polite, which suits a form result.
@@ -125,7 +125,9 @@ export function ContactForm() {
           )}
 
           <div className={styles.submitRow}>
-            <SubmitButton />
+            <Button type="submit" size="lg" disabled={pending}>
+              {pending ? 'Wysyłanie…' : 'Wyślij wiadomość'}
+            </Button>
             <span className={styles.required}>Pola oznaczone * są wymagane.</span>
           </div>
         </>
