@@ -11,6 +11,11 @@ export interface HeroSlide {
   eyebrow?: string;
   title: string;
   subtitle?: string;
+  /**
+   * Shorter subtitle for phones, where the full one runs to six or more lines
+   * and buries the photo. Without it phones get `subtitle`.
+   */
+  subtitleShort?: string;
   ctaLabel?: string;
   ctaHref?: string;
   image?: StaticImageData;
@@ -158,7 +163,18 @@ export function HeroSlider({ slides, interval = 5000 }: HeroSliderProps) {
                   H1 is rendered (visually hidden) by the page above the slider.
                 */}
                 <h2 className={styles.title}>{slide.title}</h2>
-                {slide.subtitle && <p className={styles.subtitle}>{slide.subtitle}</p>}
+                {slide.subtitle && (
+                  <p className={styles.subtitle}>
+                    {slide.subtitleShort ? (
+                      <>
+                        <span className={styles.subtitleFull}>{slide.subtitle}</span>
+                        <span className={styles.subtitleShort}>{slide.subtitleShort}</span>
+                      </>
+                    ) : (
+                      slide.subtitle
+                    )}
+                  </p>
+                )}
                 {slide.ctaLabel && slide.ctaHref && (
                   <Button
                     href={slide.ctaHref}

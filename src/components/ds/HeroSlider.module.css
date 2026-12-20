@@ -287,6 +287,24 @@
   }
 }
 
+/*
+ * Phones swap in the short subtitle. The height condition catches a phone turned
+ * landscape, which is wider than the breakpoint but has even less room.
+ */
+.subtitleShort {
+  display: none;
+}
+
+@media (max-width: 699px), (max-height: 500px) {
+  .subtitleFull {
+    display: none;
+  }
+
+  .subtitleShort {
+    display: inline;
+  }
+}
+
 /* ---- Slide picker ---- */
 .rails {
   position: absolute;

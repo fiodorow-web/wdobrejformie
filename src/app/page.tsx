@@ -62,6 +62,7 @@ const slides: HeroSlide[] = [
     title: 'Specjalizujemy się w odchudzaniu. Zmień nawyki na dobre. Zadbaj o swoje zdrowie.',
     subtitle:
       'Jako jedyni w okolicy zajmujemy się odchudzaniem kompleksowo — konsultacje z dietetykiem, pomiar składu ciała i zabiegi wyszczuplające. Wszystko po to, aby osiągnąć najlepsze efekty i skutecznie zadbać o zdrowie.',
+    subtitleShort: 'Kompleksowo: dietetyk, pomiar składu ciała i zabiegi wyszczuplające.',
     ctaLabel: 'Poznaj naszą ofertę',
     ctaHref: '/oferta',
     image: tloSylwetka,
@@ -76,6 +77,7 @@ const slides: HeroSlide[] = [
     title: 'Skuteczne odchudzanie z dietetykiem',
     subtitle:
       'Konsultacja, analiza składu ciała i indywidualna dieta dopasowana do Ciebie. Pracujemy kompleksowo — od dokładnej analizy i wyznaczenia celu, po praktyczne zalecenia i dietę dostępną wygodnie w aplikacji. Wszystko pod opieką dietetyka z wykształceniem kierunkowym.',
+    subtitleShort: 'Analiza składu ciała i dieta dopasowana do Ciebie, wygodnie w aplikacji.',
     ctaLabel: 'Umów się na konsultację',
     ctaHref: '/kontakt',
     image: tloDieta,
@@ -93,6 +95,7 @@ const slides: HeroSlide[] = [
     // who has not had one yet, so the copy names the problem instead.
     subtitle:
       'Uporczywa tkanka tłuszczowa, cellulit, nadmiar wody czy brak jędrności skóry? Dobierzemy zabieg odpowiedni do Twoich potrzeb i celu. Umów bezpłatną konsultację i próbny zabieg — sprawdź, co możemy zrobić dla Twojej sylwetki.',
+    subtitleShort: 'Umów bezpłatną konsultację i próbny zabieg. Dobierzemy go do Twoich potrzeb.',
     ctaLabel: 'Umów się na zabieg próbny',
     ctaHref: '/kontakt',
     image: tloStrefa,
