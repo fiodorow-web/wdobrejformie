@@ -28,7 +28,7 @@ export default async function BlogIndexPage() {
           {posts.map((post, index) => (
             <li key={post.slug}>
               {/* Capped stagger — the list runs to 28 posts. */}
-              <Reveal delay={Math.min(index, 6) * 70}>
+              <Reveal variant="card" delay={Math.min(index, 6) * 70}>
                 <Link href={`/blog/${post.slug}`} className={styles.card}>
                 {/* No publication dates on the blog (client's request, 2026-11). */}
                 {isArchived(post) && (

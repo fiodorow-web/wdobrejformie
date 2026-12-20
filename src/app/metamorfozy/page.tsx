@@ -119,18 +119,20 @@ export default function TransformationsPage() {
       </Section>
 
       <Section tone="alt">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Twoja historia może być następna</h2>
-          <p className={homeStyles.ctaText}>
-            Zacznij od badania składu ciała i szczerej rozmowy o tym, jak wygląda Twój dzień.
-            Resztę zaplanujemy razem.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapisz się na konsultację
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Twoja historia może być następna</h2>
+            <p className={homeStyles.ctaText}>
+              Zacznij od badania składu ciała i szczerej rozmowy o tym, jak wygląda Twój dzień.
+              Resztę zaplanujemy razem.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapisz się na konsultację
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
     </>
   );

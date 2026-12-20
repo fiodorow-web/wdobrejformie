@@ -46,7 +46,7 @@ export default function MassagesPage() {
               {group.description && <p className={styles.groupText}>{group.description}</p>}
               <div className={styles.grid}>
                 {group.items.map((massage, index) => (
-                  <Reveal key={massage.name} delay={index * 60}>
+                  <Reveal key={massage.name} variant="card" delay={index * 60}>
                     <Card variant="default" className={styles.card}>
                       <h3 className={styles.name}>{massage.name}</h3>
                       <dl className={styles.meta}>
@@ -77,18 +77,20 @@ export default function MassagesPage() {
       </Section>
 
       <Section tone="alt">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Umów masaż</h2>
-          <p className={homeStyles.ctaText}>
-            Napisz, który masaż Cię interesuje — zaproponujemy termin i podpowiemy, czy warto
-            połączyć go z zabiegami modelującymi.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" variant="plum" size="lg">
-              Zapytaj o termin
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Umów masaż</h2>
+            <p className={homeStyles.ctaText}>
+              Napisz, który masaż Cię interesuje — zaproponujemy termin i podpowiemy, czy warto
+              połączyć go z zabiegami modelującymi.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" variant="plum" size="lg">
+                Zapytaj o termin
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
       <JsonLd

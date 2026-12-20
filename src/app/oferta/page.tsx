@@ -69,7 +69,7 @@ export default function OfferPage() {
             const Icon = icons[service.icon];
             const photo = photos[service.href as keyof typeof photos];
             return (
-              <Reveal key={service.href} delay={index * 60}>
+              <Reveal key={service.href} variant="card" delay={index * 60}>
                 <Link href={service.href} className={`${styles.serviceCard} zoom-frame`}>
                   <ImageSlot
                     label={photo?.alt ?? service.title}
@@ -88,11 +88,13 @@ export default function OfferPage() {
             );
           })}
         </div>
-        <div className={prose.actions}>
-          <Button href="/cennik#osoby-zdrowe" variant="secondary">
-            Cennik dietetyki
-          </Button>
-        </div>
+        <Reveal delay={160}>
+          <div className={prose.actions}>
+            <Button href="/cennik#osoby-zdrowe" variant="secondary">
+              Cennik dietetyki
+            </Button>
+          </div>
+        </Reveal>
       </Section>
 
       <Section tone="dark" aria-labelledby="zabiegi">
@@ -106,7 +108,7 @@ export default function OfferPage() {
         />
         <div className={styles.treatmentGrid}>
           {treatments.map((treatment, index) => (
-            <Reveal key={treatment.slug} delay={index * 60}>
+            <Reveal key={treatment.slug} variant="card" delay={index * 60}>
               <Link
                 href={`/modelowanie-sylwetki/${treatment.slug}`}
                 className={styles.treatmentCard}
@@ -118,29 +120,33 @@ export default function OfferPage() {
             </Reveal>
           ))}
         </div>
-        <div className={prose.actions}>
-          <Button href="/modelowanie-sylwetki" variant="plum">
-            Więcej o strefie zabiegowej
-          </Button>
-          <Button href="/cennik#modelowanie-sylwetki" variant="secondary" onDark>
-            Cennik zabiegów
-          </Button>
-        </div>
+        <Reveal delay={160}>
+          <div className={prose.actions}>
+            <Button href="/modelowanie-sylwetki" variant="plum">
+              Więcej o strefie zabiegowej
+            </Button>
+            <Button href="/cennik#modelowanie-sylwetki" variant="secondary" onDark>
+              Cennik zabiegów
+            </Button>
+          </div>
+        </Reveal>
       </Section>
 
       <Section tone="alt">
-        <Card variant="dark" className={styles.ctaCard}>
-          <h2 className={styles.ctaTitle}>Nie wiesz, od czego zacząć?</h2>
-          <p className={styles.ctaText}>
-            Najczęściej od badania składu ciała — pokazuje, ile ważysz tłuszczem, mięśniami i wodą,
-            i podpowiada, czy pracować dietą, zabiegami, czy jednym i drugim.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapisz się na konsultację
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={styles.ctaCard}>
+            <h2 className={styles.ctaTitle}>Nie wiesz, od czego zacząć?</h2>
+            <p className={styles.ctaText}>
+              Najczęściej od badania składu ciała — pokazuje, ile ważysz tłuszczem, mięśniami i wodą,
+              i podpowiada, czy pracować dietą, zabiegami, czy jednym i drugim.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapisz się na konsultację
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
     </>
   );

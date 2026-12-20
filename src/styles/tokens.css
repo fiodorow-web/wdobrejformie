@@ -173,6 +173,8 @@
   --shadow-accent: 0 10px 28px -10px rgba(16, 115, 14, 0.35);
 
   --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Quick start, long settle: for things arriving, not for hover states. */
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
   --duration-fast: 140ms;
   --duration-base: 220ms;
 

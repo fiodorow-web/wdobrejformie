@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { StaticImageData } from 'next/image';
 import { Pause, Play } from 'lucide-react';
 import { Button } from './Button';
+import { SplitWords } from './SplitWords';
 import styles from './HeroSlider.module.css';
 
 export interface HeroSlide {
@@ -162,7 +163,9 @@ export function HeroSlider({ slides, interval = 5000 }: HeroSliderProps) {
                   as slides, and a page may only have one H1 — the page's own
                   H1 is rendered (visually hidden) by the page above the slider.
                 */}
-                <h2 className={styles.title}>{slide.title}</h2>
+                <h2 className={styles.title}>
+                  <SplitWords>{slide.title}</SplitWords>
+                </h2>
                 {slide.subtitle && (
                   <p className={styles.subtitle}>
                     {slide.subtitleShort ? (

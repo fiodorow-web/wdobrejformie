@@ -6,12 +6,14 @@ import {
   Badge,
   Button,
   Card,
+  CountUp,
   Eyebrow,
   FacebookIcon,
   HeroSlider,
   ImageSlot,
   Reveal,
   Section,
+  SplitWords,
   TestimonialCard,
 } from '@/components/ds';
 import type { HeroSlide } from '@/components/ds';
@@ -166,7 +168,7 @@ export default function HomePage() {
           <Reveal variant="left">
             <Eyebrow>Poznaj poradnię</Eyebrow>
             <h2 className={prose.h2}>
-              Dieta ma się dopasować do Ciebie, a nie odwrotnie
+              <SplitWords>Dieta ma się dopasować do Ciebie, a nie odwrotnie</SplitWords>
             </h2>
             <Body
               paragraphs={[
@@ -182,7 +184,9 @@ export default function HomePage() {
             <div className={styles.stats}>
               {stats.map((stat) => (
                 <div key={stat.label} className={styles.stat}>
-                  <span className={styles.statValue}>{stat.value}</span>
+                  <span className={styles.statValue}>
+                    <CountUp value={stat.value} />
+                  </span>
                   <span className={styles.statLabel}>{stat.label}</span>
                 </div>
               ))}
@@ -213,7 +217,7 @@ export default function HomePage() {
             const isPlum = service.line === 'zabiegi';
 
             return (
-              <Reveal key={service.href} delay={index * 60}>
+              <Reveal key={service.href} variant="card" delay={index * 60}>
                 <Link href={service.href} className={`${styles.serviceCard} zoom-frame`}>
                   <ImageSlot
                     label={photoAlt ?? service.title}
@@ -266,7 +270,7 @@ export default function HomePage() {
         />
         <div className={styles.treatmentGrid}>
           {treatments.slice(0, 4).map((treatment, index) => (
-            <Reveal key={treatment.slug} delay={index * 70}>
+            <Reveal key={treatment.slug} variant="card" delay={index * 70}>
               <Link
                 href={`/modelowanie-sylwetki/${treatment.slug}`}
                 className={styles.treatmentCard}
@@ -280,14 +284,16 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
-        <div className={prose.actions}>
-          <Button href="/modelowanie-sylwetki" variant="plum">
-            Wszystkie zabiegi
-          </Button>
-          <Button href="/cennik#modelowanie-sylwetki" variant="secondary" onDark>
-            Cennik zabiegów
-          </Button>
-        </div>
+        <Reveal delay={160}>
+          <div className={prose.actions}>
+            <Button href="/modelowanie-sylwetki" variant="plum">
+              Wszystkie zabiegi
+            </Button>
+            <Button href="/cennik#modelowanie-sylwetki" variant="secondary" onDark>
+              Cennik zabiegów
+            </Button>
+          </div>
+        </Reveal>
       </Section>
 
       {/* Current promotions are announced on Facebook (client's request, 2026-11). */}
@@ -327,7 +333,7 @@ export default function HomePage() {
           <Reveal variant="right" delay={80}>
             <Eyebrow>Poznajmy się</Eyebrow>
             <h2 className={prose.h2} id="dietetyk">
-              {magdalena.name}
+              <SplitWords>{magdalena.name}</SplitWords>
             </h2>
             <Body paragraphs={magdalena.intro} />
             <div className={prose.actions} style={{ marginTop: 'var(--space-6)' }}>
@@ -365,11 +371,13 @@ export default function HomePage() {
             </Reveal>
           ))}
         </div>
-        <div className={prose.actions}>
-          <Button href="/metamorfozy" variant="secondary">
-            Zobacz wszystkie metamorfozy
-          </Button>
-        </div>
+        <Reveal delay={160}>
+          <div className={prose.actions}>
+            <Button href="/metamorfozy" variant="secondary">
+              Zobacz wszystkie metamorfozy
+            </Button>
+          </div>
+        </Reveal>
         {/* After other patients' results: the visitor's turn to leave one (client's request, 2026-11). */}
         <Reveal variant="zoom">
           <GoogleReview />
@@ -378,27 +386,31 @@ export default function HomePage() {
 
       <Section tone="alt" aria-labelledby="faq">
         <SectionHead eyebrow="Pytania" title="Zanim się umówisz" headingId="faq" />
-        <Accordion items={generalFaq} />
+        <Reveal>
+          <Accordion items={generalFaq} />
+        </Reveal>
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={styles.ctaCard}>
-          <h2 className={styles.ctaTitle}>Pierwszy krok to badanie składu ciała</h2>
-          <p className={styles.ctaText}>
-            Kosztuje 50 zł i trwa kilkanaście minut. Poznasz skład swojego ciała — zawartość
-            tkanki tłuszczowej, masy mięśniowej i poziom nawodnienia organizmu. To dobry punkt
-            wyjścia do świadomej pracy nad zdrowiem.
-          </p>
-          <div className={styles.ctaActions}>
-            <Button href="/kontakt" size="lg">
-              Zapisz się na konsultację
-            </Button>
-            <a className={styles.phone} href={`tel:${site.phoneHref}`}>
-              <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
-              {site.phone}
-            </a>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={styles.ctaCard}>
+            <h2 className={styles.ctaTitle}>Pierwszy krok to badanie składu ciała</h2>
+            <p className={styles.ctaText}>
+              Kosztuje 50 zł i trwa kilkanaście minut. Poznasz skład swojego ciała — zawartość
+              tkanki tłuszczowej, masy mięśniowej i poziom nawodnienia organizmu. To dobry punkt
+              wyjścia do świadomej pracy nad zdrowiem.
+            </p>
+            <div className={styles.ctaActions}>
+              <Button href="/kontakt" size="lg">
+                Zapisz się na konsultację
+              </Button>
+              <a className={styles.phone} href={`tel:${site.phoneHref}`}>
+                <Phone size={18} strokeWidth={1.5} aria-hidden="true" />
+                {site.phone}
+              </a>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
       <JsonLd data={faqJsonLd(generalFaq)} />

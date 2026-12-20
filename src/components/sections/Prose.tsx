@@ -1,6 +1,6 @@
 import { Check } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { Eyebrow, Reveal } from '@/components/ds';
+import { Eyebrow, Reveal, SplitWords } from '@/components/ds';
 import type { EyebrowTone } from '@/components/ds';
 import styles from './Prose.module.css';
 
@@ -26,11 +26,11 @@ export function SectionHead({
   headingId?: string;
 }) {
   return (
-    <Reveal>
+    <Reveal variant="stage">
       <div className={`${styles.sectionHead} ${onDark ? styles.onDark : ''}`}>
         {eyebrow && <Eyebrow tone={eyebrowTone}>{eyebrow}</Eyebrow>}
         <h2 className={styles.h2} id={headingId}>
-          {title}
+          <SplitWords>{title}</SplitWords>
         </h2>
         {lead && <p className={styles.lead}>{lead}</p>}
       </div>
@@ -54,7 +54,9 @@ export function PageHeader({
   return (
     <header className={`container ${styles.pageHeader}`}>
       {eyebrow && <Eyebrow tone={eyebrowTone}>{eyebrow}</Eyebrow>}
-      <h1 className={styles.pageTitle}>{title}</h1>
+      <h1 className={styles.pageTitle}>
+        <SplitWords>{title}</SplitWords>
+      </h1>
       {lead && <p className={styles.pageLead}>{lead}</p>}
       {children}
     </header>

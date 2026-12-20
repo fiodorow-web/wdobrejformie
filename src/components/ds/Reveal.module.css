@@ -1,9 +1,10 @@
 /*
  * Scroll reveal: fade plus a short movement, 520ms, once per element.
  *
- * Starts visible and is hidden by .armed only after the observer attaches on the
- * client. That ordering matters: it means the server HTML is fully readable with
- * JavaScript disabled, instead of shipping a page of invisible content.
+ * Starts visible and is hidden by data-reveal="armed" only after the observer
+ * attaches on the client. That ordering matters: it means the server HTML is
+ * fully readable with JavaScript disabled, instead of shipping a page of
+ * invisible content.
  *
  * The variant classes only ever change the *from* transform — the landing state
  * is always "no transform", so any of them can sit next to any other without the
@@ -13,24 +14,36 @@
   transition:
     opacity 520ms var(--ease-standard),
     transform 520ms var(--ease-standard);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
-.armed {
+/* The one frame in which the element is hidden: no fading out, children included. */
+.reveal[data-reveal-instant],
+.reveal[data-reveal-instant] *,
+.reveal[data-reveal-instant] *::before,
+.reveal[data-reveal-instant] *::after {
+  transition: none !important;
+}
+
+.reveal[data-reveal='armed'] {
   opacity: 0;
 }
 
-/* rise — the default: a short lift from below. */
-.armed.rise {
+/* rise — the default: a short lift from below. On phones the desktop-only
+   variants are the same thing. */
+.reveal[data-reveal='armed'].rise,
+.reveal[data-reveal='armed'].card,
+.reveal[data-reveal='armed'].stage {
   transform: translateY(18px);
 }
 
 /* fade — opacity only, for elements where movement would fight the layout. */
-.armed.fade {
+.reveal[data-reveal='armed'].fade {
   transform: none;
 }
 
 /* zoom — for cards and media that should feel like they settle into place. */
-.armed.zoom {
+.reveal[data-reveal='armed'].zoom {
   transform: scale(0.965);
 }
 
@@ -41,12 +54,62 @@
  * waiting to be revealed reached 6px past the screen edge, which on a phone
  * (where it spans the full width) made the whole page draggable sideways.
  */
-.armed.left {
+.reveal[data-reveal='armed'].left {
   transform: translateX(-16px);
 }
 
-.armed.right {
+.reveal[data-reveal='armed'].right {
   transform: translateX(16px);
+}
+
+/*
+ * Desktop. A big screen swallows an 18px movement, so here the same variants
+ * travel further and take their time. Section clips the sideways overflow, which
+ * is what makes the wider left/right travel safe.
+ */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .reveal {
+    transition:
+      opacity 700ms var(--ease-standard),
+      transform 1100ms var(--ease-entrance);
+    /* Wider stagger, so a row of cards reads as a sequence. */
+    transition-delay: calc(var(--reveal-delay, 0ms) * 1.6);
+  }
+
+  .reveal[data-reveal='armed'].rise {
+    transform: translateY(56px);
+  }
+
+  .reveal[data-reveal='armed'].zoom {
+    transform: translateY(40px) scale(0.92);
+  }
+
+  .reveal[data-reveal='armed'].left {
+    transform: translateX(-72px);
+  }
+
+  .reveal[data-reveal='armed'].right {
+    transform: translateX(72px);
+  }
+
+  .card {
+    transform-origin: 50% 100%;
+  }
+
+  .reveal[data-reveal='armed'].card {
+    transform: perspective(1200px) translateY(72px) rotateX(-14deg) scale(0.95);
+  }
+
+  .reveal[data-reveal='armed'].stage {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* A photo on its own opens like a curtain instead (ImageSlot.module.css). */
+  .reveal[data-reveal='armed']:is(.rise, .left, .right):has(> [data-media]) {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /*
@@ -60,13 +123,25 @@
     transition: opacity 300ms var(--ease-standard);
   }
 
-  .armed,
-  .armed.rise,
-  .armed.fade,
-  .armed.zoom,
-  .armed.left,
-  .armed.right {
+  .reveal[data-reveal='armed'],
+  .reveal[data-reveal='armed'].rise,
+  .reveal[data-reveal='armed'].fade,
+  .reveal[data-reveal='armed'].zoom,
+  .reveal[data-reveal='armed'].left,
+  .reveal[data-reveal='armed'].right,
+  .reveal[data-reveal='armed'].card,
+  .reveal[data-reveal='armed'].stage {
     opacity: 0;
     transform: none;
+  }
+}
+
+/* Printing a page nobody has scrolled must not leave holes in it. */
+@media print {
+  .reveal,
+  .reveal * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 }

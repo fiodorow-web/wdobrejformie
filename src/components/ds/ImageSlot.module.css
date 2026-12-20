@@ -32,3 +32,39 @@
 .fallbackIcon {
   opacity: 0.6;
 }
+
+/*
+ * Desktop entrance, driven by the Reveal around the photo: the picture settles
+ * from a slight close-up, and one that stands on its own is also uncovered like
+ * a curtain, from the side it sits on. `scale` rather than `transform`, which
+ * belongs to the hover zoom.
+ */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .frame {
+    transition: clip-path 1200ms var(--ease-entrance);
+    transition-delay: calc(var(--reveal-delay, 0ms) * 1.6);
+  }
+
+  /* Two classes, to outrank the hover-only transition of .zoom-frame img. */
+  .frame .image {
+    transition:
+      scale 1600ms var(--ease-entrance),
+      transform 700ms var(--ease-standard);
+  }
+
+  [data-reveal='armed'] .image {
+    scale: 1.2;
+  }
+
+  [data-reveal='armed'] > .frame {
+    clip-path: inset(100% 0 0 0 round var(--radius-lg));
+  }
+
+  [data-reveal='armed'][data-from='left'] > .frame {
+    clip-path: inset(0 100% 0 0 round var(--radius-lg));
+  }
+
+  [data-reveal='armed'][data-from='right'] > .frame {
+    clip-path: inset(0 0 0 100% round var(--radius-lg));
+  }
+}

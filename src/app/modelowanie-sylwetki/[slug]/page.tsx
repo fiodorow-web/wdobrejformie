@@ -184,7 +184,7 @@ export default async function TreatmentPage({ params }: { params: Promise<Params
         />
         <div className={styles.otherGrid}>
           {others.map((other, index) => (
-            <Reveal key={other.slug} delay={index * 70}>
+            <Reveal key={other.slug} variant="card" delay={index * 70}>
             <Link
               href={`/modelowanie-sylwetki/${other.slug}`}
               className={styles.card}
@@ -214,18 +214,20 @@ export default async function TreatmentPage({ params }: { params: Promise<Params
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Umów {treatment.name.toLowerCase()}</h2>
-          <p className={homeStyles.ctaText}>
-            Napisz, na czym Ci zależy — dobierzemy liczbę zabiegów i podpowiemy, czy warto połączyć
-            je z konsultacją dietetyczną.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" variant="plum" size="lg">
-              Zapytaj o termin
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Umów {treatment.name.toLowerCase()}</h2>
+            <p className={homeStyles.ctaText}>
+              Napisz, na czym Ci zależy — dobierzemy liczbę zabiegów i podpowiemy, czy warto połączyć
+              je z konsultacją dietetyczną.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" variant="plum" size="lg">
+                Zapytaj o termin
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
       <JsonLd

@@ -103,21 +103,23 @@ export default function ShopPage() {
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Masz pytanie o kupon?</h2>
-          <p className={homeStyles.ctaText}>
-            Napisz albo zadzwoń — podpowiemy, który kupon lepiej pasuje do osoby, którą chcesz nim
-            obdarować.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Napisz do nas
-            </Button>
-            <Button href={`tel:${site.phoneHref}`} variant="secondary" onDark>
-              {site.phone}
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Masz pytanie o kupon?</h2>
+            <p className={homeStyles.ctaText}>
+              Napisz albo zadzwoń — podpowiemy, który kupon lepiej pasuje do osoby, którą chcesz nim
+              obdarować.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Napisz do nas
+              </Button>
+              <Button href={`tel:${site.phoneHref}`} variant="secondary" onDark>
+                {site.phone}
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
     </>
   );

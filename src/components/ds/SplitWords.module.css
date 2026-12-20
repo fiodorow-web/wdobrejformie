@@ -1,0 +1,23 @@
+/*
+ * Desktop only, and only for visitors who have not asked for less motion. The
+ * mask is a clip-path rather than overflow: hidden because overflow would move
+ * the baseline of an inline-block, and because its negative insets leave room
+ * for the tails of ą, ę, g and y.
+ */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .mask {
+    display: inline-block;
+    clip-path: inset(-0.15em -0.15em -0.22em);
+  }
+
+  .word {
+    display: inline-block;
+    transform-origin: 0 100%;
+    transition: transform 850ms var(--ease-entrance);
+    transition-delay: calc(var(--reveal-delay, 0ms) + var(--word) * 35ms);
+  }
+
+  [data-reveal='armed'] .word {
+    transform: translateY(135%) rotate(5deg);
+  }
+}

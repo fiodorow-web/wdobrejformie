@@ -230,6 +230,52 @@
   }
 }
 
+/*
+ * Desktop: the headline arrives word by word instead of as one block, and the
+ * photo lags behind the page as it scrolls away. The lag needs scroll-driven
+ * animations; browsers without them simply scroll the photo as before. It moves
+ * the image down by less than the page has moved up, so no gap ever shows.
+ */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .slideActive .copy > .title {
+    animation: none;
+  }
+
+  .slideActive .title [data-word] {
+    animation: wdf-hero-word 800ms var(--ease-entrance) both;
+    animation-delay: calc(180ms + var(--word) * 32ms);
+  }
+
+  /* The rest waits for the headline to be readable. */
+  .slideActive .copy > *:nth-child(3) {
+    animation-delay: 620ms;
+  }
+
+  .slideActive .copy > *:nth-child(4) {
+    animation-delay: 740ms;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .image {
+      animation: wdf-hero-lag linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+  }
+}
+
+@keyframes wdf-hero-word {
+  from {
+    transform: translateY(135%) rotate(5deg);
+  }
+}
+
+@keyframes wdf-hero-lag {
+  to {
+    translate: 0 22%;
+  }
+}
+
 .eyebrow {
   display: flex;
   align-items: center;

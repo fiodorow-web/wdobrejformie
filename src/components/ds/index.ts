@@ -55,6 +55,10 @@ export type { EyebrowProps, EyebrowTone } from './Eyebrow';
 export { Reveal } from './Reveal';
 export type { RevealProps } from './Reveal';
 
+export { SplitWords } from './SplitWords';
+
+export { CountUp } from './CountUp';
+
 export { ImageSlot } from './ImageSlot';
 export type { ImageSlotProps } from './ImageSlot';
 

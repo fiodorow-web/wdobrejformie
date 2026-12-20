@@ -33,6 +33,7 @@ export function ImageSlot({
 }: ImageSlotProps) {
   return (
     <div
+      data-media=""
       className={[styles.frame, className].filter(Boolean).join(' ')}
       style={{ aspectRatio: ratio, ...style }}
     >

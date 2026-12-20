@@ -37,3 +37,30 @@
 .plumTint {
   background: var(--color-accent-2-tint);
 }
+
+/* ---- Desktop entrances ---- */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  /* Content waiting to slide in from the side must not widen the page. `clip`,
+     not `hidden`: it creates no scroll container, so sticky children still stick. */
+  .section {
+    overflow-x: clip;
+  }
+
+  /* The dark band grows from a rounded panel to the full width as it scrolls in. */
+  @supports (animation-timeline: view()) {
+    .dark {
+      animation: wdf-band-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 38%;
+    }
+  }
+}
+
+@keyframes wdf-band-open {
+  from {
+    clip-path: inset(0 7% round 48px);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}

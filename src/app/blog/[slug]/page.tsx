@@ -92,18 +92,20 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Chcesz zastosować to u siebie?</h2>
-          <p className={homeStyles.ctaText}>
-            Ogólne zasady to jedno, Twój organizm to drugie. Zacznij od badania składu ciała i
-            konsultacji — dopasujemy zalecenia do Ciebie.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapisz się na konsultację
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Chcesz zastosować to u siebie?</h2>
+            <p className={homeStyles.ctaText}>
+              Ogólne zasady to jedno, Twój organizm to drugie. Zacznij od badania składu ciała i
+              konsultacji — dopasujemy zalecenia do Ciebie.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapisz się na konsultację
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
       <JsonLd data={articleJsonLd(post)} />

@@ -78,21 +78,23 @@ export default function PromotionsPage() {
       })}
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Nie wiesz, która promocja Cię obejmuje?</h2>
-          <p className={homeStyles.ctaText}>
-            Napisz albo zapytaj podczas wizyty — policzymy najkorzystniejszy wariant. Promocje nie
-            łączą się ze sobą, więc zawsze wybieramy tę, która wychodzi taniej dla Ciebie.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapytaj o promocję
-            </Button>
-            <Button href="/cennik" variant="secondary" onDark>
-              Zobacz cennik
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Nie wiesz, która promocja Cię obejmuje?</h2>
+            <p className={homeStyles.ctaText}>
+              Napisz albo zapytaj podczas wizyty — policzymy najkorzystniejszy wariant. Promocje nie
+              łączą się ze sobą, więc zawsze wybieramy tę, która wychodzi taniej dla Ciebie.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapytaj o promocję
+              </Button>
+              <Button href="/cennik" variant="secondary" onDark>
+                Zobacz cennik
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
     </>
   );

@@ -120,22 +120,26 @@ export default function BodyAnalysisPage() {
 
       <Section tone="alt" aria-labelledby="faq-badanie">
         <SectionHead eyebrow="Pytania" title="O badaniu" headingId="faq-badanie" />
-        <Accordion items={visitFaq} />
+        <Reveal>
+          <Accordion items={visitFaq} />
+        </Reveal>
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Pierwszy krok to jeden pomiar</h2>
-          <p className={homeStyles.ctaText}>
-            Badanie kosztuje 50 zł. W pakiecie z konsultacją wstępną (180 zł) omawiamy wyniki od
-            razu i wychodzisz z planem na najbliższe tygodnie.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Umów badanie
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Pierwszy krok to jeden pomiar</h2>
+            <p className={homeStyles.ctaText}>
+              Badanie kosztuje 50 zł. W pakiecie z konsultacją wstępną (180 zł) omawiamy wyniki od
+              razu i wychodzisz z planem na najbliższe tygodnie.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Umów badanie
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
     </>

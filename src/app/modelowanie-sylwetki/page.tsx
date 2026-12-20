@@ -71,7 +71,7 @@ export default function TreatmentsHubPage() {
         />
         <div className={pageStyles.grid}>
           {treatments.map((treatment, index) => (
-            <Reveal key={treatment.slug} delay={index * 50}>
+            <Reveal key={treatment.slug} variant="card" delay={index * 50}>
               <Link href={`/modelowanie-sylwetki/${treatment.slug}`} className={pageStyles.card}>
                 <h3 className={pageStyles.cardTitle}>{treatment.name}</h3>
                 <p className={pageStyles.cardText}>{treatment.tagline}</p>
@@ -89,7 +89,7 @@ export default function TreatmentsHubPage() {
             </Reveal>
           ))}
           {/* Massages: one tile for the six on their own page (client's request, 2026-11). */}
-          <Reveal delay={treatments.length * 50}>
+          <Reveal variant="card" delay={treatments.length * 50}>
             <Link href="/modelowanie-sylwetki/masaze" className={pageStyles.card}>
               <h3 className={pageStyles.cardTitle}>Masaże</h3>
               <p className={pageStyles.cardText}>Wyszczuplające, ujędrniające, klasyczne i relaksacyjne.</p>
@@ -208,22 +208,26 @@ export default function TreatmentsHubPage() {
           title="Zanim umówisz zabieg"
           headingId="faq-zabiegi"
         />
-        <Accordion items={treatmentFaq} />
+        <Reveal>
+          <Accordion items={treatmentFaq} />
+        </Reveal>
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={styles.ctaCard}>
-          <h2 className={styles.ctaTitle}>Nie wiesz, który zabieg wybrać?</h2>
-          <p className={styles.ctaText}>
-            Napisz, na czym Ci zależy — podpowiemy, który zabieg zadziała najlepiej i ile sesji
-            realnie będzie potrzebnych.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" variant="plum" size="lg">
-              Zapytaj o zabieg
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={styles.ctaCard}>
+            <h2 className={styles.ctaTitle}>Nie wiesz, który zabieg wybrać?</h2>
+            <p className={styles.ctaText}>
+              Napisz, na czym Ci zależy — podpowiemy, który zabieg zadziała najlepiej i ile sesji
+              realnie będzie potrzebnych.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" variant="plum" size="lg">
+                Zapytaj o zabieg
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
       <JsonLd data={faqJsonLd(treatmentFaq)} />

@@ -165,21 +165,25 @@ export default function VisitPreparationPage() {
 
       <Section tone="alt" aria-labelledby="faq-wizyta">
         <SectionHead eyebrow="Pytania" title="Najczęstsze wątpliwości" headingId="faq-wizyta" />
-        <Accordion items={visitFaq} />
+        <Reveal>
+          <Accordion items={visitFaq} />
+        </Reveal>
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Wszystko jasne? Umówmy termin</h2>
-          <p className={homeStyles.ctaText}>
-            Przyjmujemy wyłącznie po wcześniejszym umówieniu — dzięki temu nikt nie czeka w kolejce.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapisz się na konsultację
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Wszystko jasne? Umówmy termin</h2>
+            <p className={homeStyles.ctaText}>
+              Przyjmujemy wyłącznie po wcześniejszym umówieniu — dzięki temu nikt nie czeka w kolejce.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapisz się na konsultację
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
 
       <JsonLd data={faqJsonLd(visitFaq)} />

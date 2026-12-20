@@ -153,18 +153,20 @@ export default function MealPlansPage() {
       </Section>
 
       <Section tone="surface">
-        <Card variant="dark" className={homeStyles.ctaCard}>
-          <h2 className={homeStyles.ctaTitle}>Zacznij od konsultacji wstępnej</h2>
-          <p className={homeStyles.ctaText}>
-            Jadłospis powstaje na podstawie wywiadu i badania składu ciała — dlatego zawsze
-            zaczynamy od spotkania. Trwa 45–60 minut i kosztuje 180 zł.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapisz się na konsultację
-            </Button>
-          </div>
-        </Card>
+        <Reveal variant="zoom">
+          <Card variant="dark" className={homeStyles.ctaCard}>
+            <h2 className={homeStyles.ctaTitle}>Zacznij od konsultacji wstępnej</h2>
+            <p className={homeStyles.ctaText}>
+              Jadłospis powstaje na podstawie wywiadu i badania składu ciała — dlatego zawsze
+              zaczynamy od spotkania. Trwa 45–60 minut i kosztuje 180 zł.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapisz się na konsultację
+              </Button>
+            </div>
+          </Card>
+        </Reveal>
       </Section>
     </>
   );

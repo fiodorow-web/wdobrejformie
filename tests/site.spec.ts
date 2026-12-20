@@ -53,7 +53,8 @@ async function settleReveals(page: import('@playwright/test').Page) {
     }
     window.scrollTo(0, 0);
   });
-  await page.waitForTimeout(700);
+  // The longest desktop entrance: staggered headline words plus their travel.
+  await page.waitForTimeout(2000);
 }
 
 test.describe('accessibility', () => {

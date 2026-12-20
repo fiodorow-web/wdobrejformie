@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
+import { DESKTOP_MOTION } from '@/lib/motion';
 import styles from './Reveal.module.css';
 
 /**
@@ -10,8 +11,12 @@ import styles from './Reveal.module.css';
  * `rise` is the house default. The others exist so that a long page does not
  * repeat one gesture a dozen times: media sliding in from the side it sits on,
  * or a card easing up in scale, keeps the scroll from feeling mechanical.
+ *
+ * `card` tilts up into place on desktop and is meant for short tiles in a grid.
+ * `stage` does not move on desktop at all: it only tells its children that they
+ * have come into view, and they arrive one by one (see SectionHead).
  */
-export type RevealVariant = 'rise' | 'fade' | 'zoom' | 'left' | 'right';
+export type RevealVariant = 'rise' | 'fade' | 'zoom' | 'left' | 'right' | 'card' | 'stage';
 
 export interface RevealProps {
   children: ReactNode;
@@ -25,10 +30,14 @@ export interface RevealProps {
 /**
  * Scroll reveal: fade plus a short movement, once per element.
  *
- * Driven by classList rather than React state on purpose. The server renders the
+ * Driven by a data attribute set by hand rather than React state, on purpose. The server renders the
  * element visible, so the page is fully readable without JavaScript; the effect
  * then hides only what is still below the fold before animating it in. Nothing
  * above the fold is ever armed, so there is no flash of hidden content.
+ *
+ * While an element waits it carries data-reveal="armed". Components inside it
+ * can style themselves off that (headline words, photos, eyebrow lines), which
+ * is how one observer drives a whole choreography.
  */
 export function Reveal({ children, delay = 0, variant = 'rise', className, style }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -53,19 +62,20 @@ export function Reveal({ children, delay = 0, variant = 'rise', className, style
      * animates *out* over 520ms on page load. Nobody sees that below the fold,
      * but it is real: axe reads those half-transparent nodes as failing colour
      * contrast, and on a long list page that is a hundred violations. Killing
-     * the transition for the one frame that applies .armed makes the hide
-     * instantaneous; restoring it leaves the reveal itself animated.
+     * the transition for the one frame that arms the element makes the hide
+     * instantaneous; restoring it leaves the reveal itself animated. The
+     * stylesheet does the same for the children in this state.
      */
-    el.style.transition = 'none';
-    el.classList.add(styles.armed);
+    el.dataset.reveal = 'armed';
+    el.dataset.revealInstant = '';
     void el.offsetHeight;
-    el.style.transition = '';
+    delete el.dataset.revealInstant;
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          el.classList.remove(styles.armed);
+          delete el.dataset.reveal;
           observer.unobserve(el);
         }
       },
@@ -73,7 +83,8 @@ export function Reveal({ children, delay = 0, variant = 'rise', className, style
         threshold: 0.12,
         /*
          * The bottom margin is the trigger line: an element reveals once it is
-         * 40px inside the viewport.
+         * 40px inside the viewport. On desktop it has to come a bit further in,
+         * so that the longer animation plays where people are looking.
          *
          * The huge top margin is what stops elements getting stranded. An
          * observer only reports a *change* in intersection, so a jump that
@@ -84,21 +95,29 @@ export function Reveal({ children, delay = 0, variant = 'rise', className, style
          * opacity 0 forever. Extending the root upwards means anything that
          * has been scrolled past still counts as intersecting, so those jumps
          * fire the callback and the content appears.
+         * It has to exceed the tallest page: /metamorfozy alone is over 18 000px.
          */
-        // eslint-disable-next-line no-restricted-syntax -- IntersectionObserver geometry, not style values
-        rootMargin: '9999px 0px -40px 0px',
+        /* eslint-disable no-restricted-syntax -- IntersectionObserver geometry, not style values */
+        rootMargin: window.matchMedia(DESKTOP_MOTION).matches
+          ? '99999px 0px -10% 0px'
+          : '99999px 0px -40px 0px',
+        /* eslint-enable no-restricted-syntax */
       },
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete el.dataset.reveal;
+    };
   }, []);
 
   return (
     <div
       ref={ref}
+      data-from={variant}
       className={[styles.reveal, styles[variant], className].filter(Boolean).join(' ')}
-      style={{ transitionDelay: delay ? `${delay}ms` : undefined, ...style }}
+      style={{ ['--reveal-delay' as string]: delay ? `${delay}ms` : undefined, ...style }}
     >
       {children}
     </div>

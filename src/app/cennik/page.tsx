@@ -31,18 +31,20 @@ export default function PricingPage() {
 
       <Section tone="alt">
         <Reveal variant="zoom">
-          <Card variant="dark" className={styles.ctaCard}>
-          <h2 className={styles.ctaTitle}>Nie wiesz, co wybrać?</h2>
-          <p className={styles.ctaText}>
-            Napisz, jaki masz cel — podpowiemy, od której usługi zacząć i ile realnie potrwa
-            współpraca. Decyzję o pakiecie podejmujesz dopiero na pierwszej wizycie kontrolnej.
-          </p>
-          <div className={prose.actions}>
-            <Button href="/kontakt" size="lg">
-              Zapytaj o plan
-            </Button>
-            </div>
-          </Card>
+          <Reveal variant="zoom">
+            <Card variant="dark" className={styles.ctaCard}>
+            <h2 className={styles.ctaTitle}>Nie wiesz, co wybrać?</h2>
+            <p className={styles.ctaText}>
+              Napisz, jaki masz cel — podpowiemy, od której usługi zacząć i ile realnie potrwa
+              współpraca. Decyzję o pakiecie podejmujesz dopiero na pierwszej wizycie kontrolnej.
+            </p>
+            <div className={prose.actions}>
+              <Button href="/kontakt" size="lg">
+                Zapytaj o plan
+              </Button>
+              </div>
+            </Card>
+          </Reveal>
         </Reveal>
       </Section>
 
