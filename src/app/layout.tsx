@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import { NavBar, Footer } from '@/components/ds';
 import { JsonLd } from '@/components/JsonLd';
 import { SiteChrome } from '@/components/SiteChrome';
@@ -61,6 +63,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">{children}</main>
         <SiteChrome>
           <Footer />
+          {/* Cookieless visit and speed statistics, described in /polityka-prywatnosci. */}
+          <Analytics />
+          <SpeedInsights />
         </SiteChrome>
         <JsonLd data={organizationJsonLd()} />
       </body>

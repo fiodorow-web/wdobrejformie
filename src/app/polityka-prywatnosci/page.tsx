@@ -86,6 +86,14 @@ export default async function PrivacyPage() {
             ]}
           />
 
+          <h3>Statystyki odwiedzin</h3>
+          <Body
+            paragraphs={[
+              'Liczymy odwiedziny i mierzymy szybkość strony narzędziami Vercel Web Analytics i Speed Insights. Nie używają one plików cookies. Zbierają między innymi adres podstrony, stronę, z której nastąpiło wejście, przybliżoną lokalizację oraz rodzaj urządzenia i przeglądarki.',
+              'Widzimy tylko zbiorcze liczby i nie ustalamy na ich podstawie, kim jesteś. To, co wpisujesz w formularzach, nie trafia do statystyk.',
+            ]}
+          />
+
           <h3>Twoje prawa</h3>
           <ul>
             <li>dostępu do swoich danych i otrzymania ich kopii,</li>
