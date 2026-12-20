@@ -2,7 +2,8 @@
 
 import { contactSchema } from '@/lib/validation';
 import type { ContactState } from '@/lib/contact-form';
-import { escapeHtml, sendToPractice, verifyTurnstile } from '@/lib/mail';
+import { contactEmail } from '@/lib/contact-email';
+import { sendToPractice, verifyTurnstile } from '@/lib/mail';
 import { site } from '@/content/site';
 
 export async function submitContact(
@@ -44,21 +45,9 @@ export async function submitContact(
     };
   }
 
-  const { name, email, phone, subject, message } = parsed.data;
-  const isOnline = subject === 'on-line';
-
   const sent = await sendToPractice({
-    replyTo: email,
-    subject: `${isOnline ? '[ON-LINE] ' : ''}${subject} — ${name}`,
-    html: `
-      <h2>Nowa wiadomość z formularza</h2>
-      <p><strong>Imię i nazwisko:</strong> ${escapeHtml(name)}</p>
-      <p><strong>E-mail:</strong> ${escapeHtml(email)}</p>
-      ${phone ? `<p><strong>Telefon:</strong> ${escapeHtml(phone)}</p>` : ''}
-      <p><strong>Temat:</strong> ${escapeHtml(subject)}</p>
-      <p><strong>Wiadomość:</strong></p>
-      <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-    `,
+    ...contactEmail(parsed.data),
+    replyTo: parsed.data.email,
   });
 
   if (!sent) {
@@ -70,8 +59,9 @@ export async function submitContact(
 
   return {
     status: 'success',
-    message: isOnline
-      ? `Dziękujemy. ${site.onlineReplyPromise}`
-      : 'Dziękujemy — wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.',
+    message:
+      parsed.data.subject === 'on-line'
+        ? `Dziękujemy. ${site.onlineReplyPromise}`
+        : 'Dziękujemy — wiadomość dotarła. Odezwiemy się najszybciej, jak to możliwe.',
   };
 }
