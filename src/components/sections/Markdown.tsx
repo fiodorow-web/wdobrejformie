@@ -37,7 +37,8 @@ const components = {
     );
   },
   table: (props: ComponentProps<'table'>) => (
-    <div className={styles.tableWrap}>
+    // Focusable so the sideways scroll works from a keyboard too.
+    <div className={styles.tableWrap} role="region" aria-label="Tabela" tabIndex={0}>
       <table {...props} />
     </div>
   ),

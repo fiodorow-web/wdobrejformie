@@ -36,10 +36,12 @@ export const metadata: Metadata = {
     type: 'website',
     locale: site.locale,
     siteName: site.name,
-    url: site.url,
-    title: `${site.name} — poradnia dietetyczna w Węgrowie`,
-    description: site.shortDescription,
+    // Relative to the page being rendered. Title and description are left out on
+    // purpose: Next fills them from each page's own, while values set here would
+    // put the homepage's title on every shared link.
+    url: './',
   },
+  twitter: { card: 'summary_large_image' },
   robots: { index: true, follow: true },
 };
 

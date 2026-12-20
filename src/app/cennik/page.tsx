@@ -10,7 +10,7 @@ import styles from '@/components/sections/Home.module.css';
 export const metadata: Metadata = {
   title: 'Cennik — konsultacje, jadłospisy i zabiegi',
   description:
-    'Pełny cennik poradni W Dobrej Formie w Węgrowie: badanie składu ciała 50 zł, konsultacja wstępna 180 zł, jadłospisy od 180 zł oraz zabiegi modelowania sylwetki od 140 zł.',
+    'Cennik poradni w Węgrowie: badanie składu ciała 50 zł, konsultacja wstępna 180 zł, jadłospisy od 180 zł, a także zabiegi modelowania sylwetki i masaże.',
   alternates: { canonical: '/cennik' },
 };
 
@@ -18,6 +18,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Cennik"
         title="Przejrzyste ceny, bez zaskoczeń"
         lead="Wszystkie usługi w jednym miejscu — dietetyka i strefa zabiegowa. Pakiety i serie zawsze wychodzą taniej niż pojedyncze wizyty."

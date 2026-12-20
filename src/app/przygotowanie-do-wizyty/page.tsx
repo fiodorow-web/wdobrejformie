@@ -15,7 +15,7 @@ import homeStyles from '@/components/sections/Home.module.css';
 import pomiarBia from '@/assets/photos/analiza-skladu-ciala-pomiar-bia.webp';
 
 export const metadata: Metadata = {
-  title: 'Przygotowanie do wizyty i badania składu ciała',
+  title: 'Przygotowanie do badania składu ciała',
   description:
     'Jak przygotować się do konsultacji i badania BIA: kiedy zjeść, ile wypić wody, czego unikać przed pomiarem. Przeciwwskazania i co zabrać na pierwszą wizytę.',
   alternates: { canonical: '/przygotowanie-do-wizyty' },

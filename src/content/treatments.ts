@@ -19,8 +19,12 @@ import glowicaRolkowa from '@/assets/photos/glowica-endosferyczna-led-czerwone.w
 export interface Treatment {
   slug: string;
   name: string;
+  /** The name as it reads after "Umów …" ("Umów kriolipolizę"). */
+  nameAccusative: string;
   /** One-line summary for cards and meta descriptions. */
   tagline: string;
+  /** Google description, where the one built from tagline and course runs past 160 characters. */
+  metaDescription?: string;
   /**
    * Photo from the gabinet, shown at the top of the treatment's own page when
    * the treatment has no clip. Every treatment now has footage, so this is the
@@ -78,7 +82,10 @@ export const treatments: Treatment[] = [
   {
     slug: 'lipolaser',
     name: 'Lipolaser',
+    nameAccusative: 'lipolaser',
     tagline: 'Bezbolesne modelowanie sylwetki światłem lasera.',
+    metaDescription:
+      'Bezbolesne modelowanie sylwetki światłem lasera w Węgrowie. Zalecana seria: minimum 8 zabiegów, 2 razy w tygodniu. W serii 80 zł za zabieg.',
     photo: lipolaserPlytki,
     photoAlt: 'Płytki lipolasera przymocowane pasami do ud pacjentki podczas zabiegu',
     video: 'lipolaser-zabieg',
@@ -99,11 +106,12 @@ export const treatments: Treatment[] = [
       'zabieg bezbolesny, bez rekonwalescencji',
     ],
     course: 'Zalecamy serię minimum 8 zabiegów, 2 razy w tygodniu — nie częściej niż co drugi dzień.',
-    relatedPosts: [],
+    relatedPosts: ['zadbaj-o-swoja-sylwetke-z-nowoczesnymi-bezbolesnymi-zabiegami-modelowania'],
   },
   {
     slug: 'liposukcja-kawitacyjna',
     name: 'Liposukcja kawitacyjna',
+    nameAccusative: 'liposukcję kawitacyjną',
     tagline: 'Ultradźwięki rozbijające komórki tłuszczowe — bez skalpela.',
     // The earlier photo showed a former employee; the client supplied this clip instead (2026-11).
     video: 'liposukcja-kawitacyjna-zabieg',
@@ -135,6 +143,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'fale-radiowe-rf',
     name: 'Fale radiowe RF',
+    nameAccusative: 'fale radiowe RF',
     tagline: 'Ujędrnienie zwiotczałej skóry i redukcja cellulitu.',
     // Clips from the client (2026-11): the body and the face version, side by side.
     videos: [
@@ -176,6 +185,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'kriolipoliza',
     name: 'Kriolipoliza',
+    nameAccusative: 'kriolipolizę',
     tagline: 'Kontrolowane wymrażanie komórek tłuszczowych.',
     photo: strefaZabiegowa,
     photoAlt:
@@ -208,6 +218,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'endomasaz-slimroll-x',
     name: 'Endomasaż SLIMROLL X',
+    nameAccusative: 'endomasaż SLIMROLL X',
     tagline: 'Endermologia, masaż rollerowy i fala radiowa w jednym zabiegu.',
     photo: glowicaRolkowa,
     photoAlt:
@@ -239,6 +250,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'masaz-kobido',
     name: 'Masaż Kobido',
+    nameAccusative: 'masaż Kobido',
     tagline: 'Niechirurgiczny lifting twarzy.',
     video: 'masaz-kobido-zabieg',
     videoLabel: 'Masaż Kobido — dłonie masażystki pracują na twarzy pacjentki',
@@ -264,6 +276,7 @@ export const treatments: Treatment[] = [
   {
     slug: 'oczyszczanie-wodorowe',
     name: 'Oczyszczanie wodorowe',
+    nameAccusative: 'oczyszczanie wodorowe',
     tagline: 'Głębokie oczyszczenie skóry cząsteczkami wodoru.',
     video: 'oczyszczanie-wodorowe-zabieg',
     videoLabel: 'Oczyszczanie wodorowe — głowica zabiegowa prowadzona po twarzy pacjentki',

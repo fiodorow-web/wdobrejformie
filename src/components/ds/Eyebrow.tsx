@@ -22,5 +22,5 @@ const toneClass: Record<EyebrowTone, string | undefined> = {
  * here because every screen uses it.
  */
 export function Eyebrow({ children, tone = 'dark' }: EyebrowProps) {
-  return <div className={[styles.eyebrow, toneClass[tone]].filter(Boolean).join(' ')}>{children}</div>;
+  return <span className={[styles.eyebrow, toneClass[tone]].filter(Boolean).join(' ')}>{children}</span>;
 }

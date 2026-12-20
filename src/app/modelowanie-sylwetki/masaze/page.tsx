@@ -13,7 +13,7 @@ import homeStyles from '@/components/sections/Home.module.css';
  */
 
 export const metadata: Metadata = {
-  title: `Masaże — wyszczuplające, klasyczne i relaksacyjne, Węgrów, od ${massagesFrom} zł`,
+  title: `Masaże w Węgrowie, od ${massagesFrom} zł`,
   description:
     'Masaż wyszczuplający, wyszczuplająco-ujędrniający, z boosterem ujędrniającym, klasyczny i relaksacyjny w strefie zabiegowej poradni W Dobrej Formie w Węgrowie.',
   alternates: { canonical: '/modelowanie-sylwetki/masaze' },

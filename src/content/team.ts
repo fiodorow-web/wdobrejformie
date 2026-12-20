@@ -30,7 +30,9 @@ export interface TeamMember {
   credo?: string[];
   /** Short credential chips shown next to the portrait. */
   badges: string[];
-  photo?: StaticImageData;
+  photo: StaticImageData;
+  /** Extra schema.org Person fields: schooling, topics and the person's profiles elsewhere. */
+  entity?: Record<string, unknown>;
   /**
    * Alt text for the portrait. Written per person rather than generated from
    * the name so it can carry the role and the town — this is the page search
@@ -84,6 +86,17 @@ export const team: TeamMember[] = [
       'W trakcie współpracy staram się przekazać Pacjentowi wiedzę z zakresu żywienia oraz wspólnie wypracować jej zastosowanie w praktyce. Wykształcenie prawidłowych nawyków żywieniowych jest gwarancją utrzymania osiągniętych efektów.',
     ],
     badges: ['SGGW w Warszawie', 'Specjalista SOIT', 'Praktyka od 2010 roku'],
+    entity: {
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Szkoła Główna Gospodarstwa Wiejskiego w Warszawie',
+      },
+      knowsAbout: ['dietetyka', 'insulinooporność', 'dieta w chorobie Hashimoto', 'SIBO', 'dieta low FODMAP'],
+      sameAs: [
+        'https://szkoleniesoit.pl/specjalisci_soit/skolimowska-magdalena/',
+        'https://simplyfit.pl/dietetyk/10579-dietetyk-mgr-inz-magdalena-skolimowska-poradnia-dietetyczna-w-dobrej-formie',
+      ],
+    },
     photo: magdalenaPhoto,
     photoAlt:
       'Mgr inż. Magdalena Skolimowska, dietetyk i właścicielka poradni dietetycznej W Dobrej Formie w Węgrowie',
@@ -105,6 +118,7 @@ export const team: TeamMember[] = [
       'Wierzę, że kompleksowa pielęgnacja ciała i twarzy pozwala osiągnąć najlepsze, naturalnie harmonijne efekty.',
     ],
     badges: ['Magister fizjoterapii', 'Strefa zabiegowa'],
+    entity: { knowsAbout: ['fizjoterapia', 'modelowanie sylwetki', 'masaż'] },
     photo: katarzynaPhoto,
     photoAlt:
       'Mgr Katarzyna Tyszko, magister fizjoterapii, prowadzi strefę modelowania sylwetki w Węgrowie',

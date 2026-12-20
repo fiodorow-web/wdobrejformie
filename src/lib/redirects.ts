@@ -23,12 +23,24 @@ const pageRedirects: Array<{ from: string; to: string }> = [
   { from: '/poradnia-dietetyczna', to: '/poznajmy-sie' },
   { from: '/metamorfozy-cd', to: '/metamorfozy' },
   { from: '/odchudzanie-on-line-old', to: '/konsultacje' },
+  { from: '/online', to: '/konsultacje' },
 
   // --- Blog taxonomy ---
   { from: '/category/artykuly', to: '/blog' },
+  { from: '/category/artykuly/:rest*', to: '/blog' },
+  { from: '/blog/page/:page', to: '/blog' },
+  { from: '/feed', to: '/blog' },
+  // An earlier address of the same post, still in the web archive.
+  {
+    from: '/liposukcja-kawitacyjna-a-odchudzanie-idealne-polaczenie-dla-szczuplej-sylwetki',
+    to: '/blog/liposukcja-kawitacyjna-a-odchudzanie',
+  },
   // 134 tag archives, most of them in the old sitemap. The new blog has no tags,
   // so they all land on the post list.
   { from: '/tag/:slug', to: '/blog' },
+
+  // --- Sitemap from the old SEO plugin ---
+  { from: '/sitemap_index.xml', to: '/sitemap.xml' },
 
   // --- Legal ---
   { from: '/cookies', to: '/polityka-prywatnosci' },
@@ -43,7 +55,9 @@ const pageRedirects: Array<{ from: string; to: string }> = [
   { from: '/koszyk-2', to: '/e-sklep' },
   { from: '/zamowienie', to: '/e-sklep' },
   { from: '/moje-konto', to: '/e-sklep' },
+  { from: '/moje-konto/:rest*', to: '/e-sklep' },
   { from: '/kategoria-produktu/kupon', to: '/e-sklep' },
+  { from: '/produkt/kupon-podarunkowy', to: '/e-sklep' },
   { from: '/produkt/kupon-podarunkowy-dietetyczny', to: '/e-sklep#kupon-podarunkowy-dietetyczny' },
   { from: '/produkt/kupon-podarunkowy-na-zabiegi', to: '/e-sklep#kupon-podarunkowy-na-zabiegi' },
 ];

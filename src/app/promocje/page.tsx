@@ -6,7 +6,7 @@ import styles from './Promotions.module.css';
 import homeStyles from '@/components/sections/Home.module.css';
 
 export const metadata: Metadata = {
-  title: 'Promocje — rabaty na pakiety i serie zabiegów',
+  title: 'Promocje na pakiety i zabiegi',
   description:
     'Odchudzanie w parach, siódme badanie składu ciała gratis, stały rabat 10% na kolejny pakiet, 50% za polecenie oraz tańsze zabiegi w seriach.',
   alternates: { canonical: '/promocje' },

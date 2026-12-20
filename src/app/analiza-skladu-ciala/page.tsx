@@ -14,7 +14,7 @@ import analizator from '@/assets/photos/analizator-skladu-ciala-jawon-ioi.webp';
 export const metadata: Metadata = {
   title: 'Analiza składu ciała (BIA) — Węgrów, 50 zł',
   description:
-    'Badanie składu ciała metodą bioimpedancji elektrycznej na analizatorze Jawon Medical. Ponad 30 parametrów: tkanka tłuszczowa, mięśnie, woda, BMR, tłuszcz trzewny, wiek metaboliczny.',
+    'Badanie składu ciała metodą BIA w Węgrowie: tkanka tłuszczowa, mięśnie, woda, tłuszcz trzewny i wiek metaboliczny. Ponad 30 parametrów za 50 zł.',
   alternates: { canonical: '/analiza-skladu-ciala' },
 };
 
@@ -22,6 +22,7 @@ export default function BodyAnalysisPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Analiza składu ciała"
         title="Ponad 30 parametrów Twojego organizmu"
         lead="Waga łazienkowa pokazuje jedną liczbę. Analizator pokazuje, z czego ta liczba się składa — ile w niej tłuszczu, mięśni i wody."

@@ -72,6 +72,9 @@ export const site = {
    */
   googleReviewUrl: 'https://g.page/r/CRHiRlR8HiAeEAE/review',
 
+  /** The poradnia's own Google profile — the same short link without /review. */
+  googleMapsUrl: 'https://g.page/r/CRHiRlR8HiAeEAE',
+
   /**
    * The nutrition questionnaire as a PDF to print, fill in by hand and bring.
    * The online version is /formularz-zywieniowy (questions: nutrition-form.ts).

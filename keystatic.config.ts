@@ -55,9 +55,26 @@ export default config({
         }),
         excerpt: fields.text({
           label: 'Zajawka',
-          description: '1–2 zdania o czym jest wpis. Widać je na liście wpisów i w Google.',
+          description: '1–2 zdania o czym jest wpis, do 160 znaków. Widać je na liście wpisów i w Google.',
           multiline: true,
           validation: { isRequired: true, length: { min: 20 } },
+        }),
+        topic: fields.select({
+          label: 'Temat',
+          description: 'Decyduje, które wpisy i która usługa pokażą się pod tekstem.',
+          options: [
+            { label: 'Zdrowe żywienie', value: 'zywienie' },
+            { label: 'Odchudzanie', value: 'odchudzanie' },
+            { label: 'Dieta a zdrowie', value: 'zdrowie' },
+            { label: 'Zabiegi na sylwetkę', value: 'zabiegi' },
+            { label: 'Współpraca z poradnią', value: 'poradnia' },
+          ],
+          defaultValue: 'zywienie',
+        }),
+        seoTitle: fields.text({
+          label: 'Tytuł w Google',
+          description: 'Opcjonalnie — krótszy tytuł, gdy ten na górze ma ponad 40 znaków.',
+          validation: { length: { max: 60 } },
         }),
         // The post's address on the old WordPress site, on the 28 migrated posts.
         // Not shown in the editor; kept as it is when a post is saved.

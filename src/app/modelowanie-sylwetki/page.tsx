@@ -34,7 +34,7 @@ const gallery = [
 ];
 
 export const metadata: Metadata = {
-  title: 'Modelowanie sylwetki — strefa zabiegowa w Węgrowie',
+  title: 'Modelowanie sylwetki w Węgrowie',
   description:
     'Lipolaser, liposukcja kawitacyjna, fale radiowe RF, kriolipoliza, endomasaż SLIMROLL X, masaż Kobido i oczyszczanie wodorowe. Ceny od 140 zł, serie taniej.',
   alternates: { canonical: '/modelowanie-sylwetki' },
@@ -46,7 +46,8 @@ export default function TreatmentsHubPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Strefa zabiegowa"
+        topic
+        eyebrow="Modelowanie sylwetki"
         eyebrowTone="plum"
         title="Twoje ciało. Twoje zasady. Twój efekt."
         lead="Zabiegi, które modelują sylwetkę i poprawiają kondycję skóry tam, gdzie sama dieta działa najwolniej. Wszystkie bezinwazyjne, bez rekonwalescencji."

@@ -30,7 +30,9 @@ export async function generateMetadata({
 
   return {
     title: `${treatment.name} — Węgrów, od ${treatment.seriesFrom} zł`,
-    description: `${treatment.tagline} ${treatment.course} Poradnia W Dobrej Formie, Węgrów.`,
+    description:
+      treatment.metaDescription ??
+      `${treatment.tagline} ${treatment.course} Poradnia W Dobrej Formie, Węgrów.`,
     alternates: { canonical: `/modelowanie-sylwetki/${treatment.slug}` },
   };
 }
@@ -40,7 +42,10 @@ export default async function TreatmentPage({ params }: { params: Promise<Params
   const treatment = getTreatment(slug);
   if (!treatment) notFound();
 
-  const others = treatments.filter((entry) => entry.slug !== treatment.slug).slice(0, 3);
+  // The next three in the list, wrapping round, so every treatment is linked from
+  // three others instead of the first three collecting all the links.
+  const position = treatments.indexOf(treatment);
+  const others = [1, 2, 3].map((step) => treatments[(position + step) % treatments.length]);
 
   // Resolve related-post slugs to real titles so the cluster links read as
   // articles rather than as URL fragments.
@@ -216,7 +221,7 @@ export default async function TreatmentPage({ params }: { params: Promise<Params
       <Section tone="surface">
         <Reveal variant="zoom">
           <Card variant="dark" className={homeStyles.ctaCard}>
-            <h2 className={homeStyles.ctaTitle}>Umów {treatment.name.toLowerCase()}</h2>
+            <h2 className={homeStyles.ctaTitle}>Umów {treatment.nameAccusative}</h2>
             <p className={homeStyles.ctaText}>
               Napisz, na czym Ci zależy — dobierzemy liczbę zabiegów i podpowiemy, czy warto połączyć
               je z konsultacją dietetyczną.

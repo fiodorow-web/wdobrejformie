@@ -18,6 +18,7 @@ export default async function BlogIndexPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Blog"
         title="Wiedza z gabinetu"
         lead={`${posts.length} artykułów o odżywianiu, odchudzaniu i zabiegach modelowania sylwetki — pisanych przez dietetyka, nie przez copywritera.`}

@@ -52,7 +52,7 @@ import magdalenaPortret from '@/assets/photos/magdalena-skolimowska-poradnia-die
 export const metadata: Metadata = {
   title: 'Dietetyk Węgrów — poradnia dietetyczna W Dobrej Formie',
   description:
-    'Poradnia dietetyczna w Węgrowie. Konsultacje, indywidualne jadłospisy, analiza składu ciała BIA i strefa zabiegowa modelowania sylwetki. Ponad 10 lat doświadczenia.',
+    'Dietetyk w Węgrowie: konsultacje, indywidualne jadłospisy, analiza składu ciała i strefa zabiegowa. Praktyka od 2010 roku, wizyty w gabinecie i on-line.',
   alternates: { canonical: '/' },
 };
 

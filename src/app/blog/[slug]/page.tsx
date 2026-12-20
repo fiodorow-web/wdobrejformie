@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { Badge, Button, Card, Reveal, Section } from '@/components/ds';
 import { Markdown } from '@/components/sections/Markdown';
 import { SectionHead, prose } from '@/components/sections/Prose';
-import { getAllPosts, getPost, isArchived } from '@/lib/blog';
+import { getAllPosts, getPost, isArchived, metaDescription, relatedPosts, type BlogTopic } from '@/lib/blog';
+import { serviceForPost } from '@/content/blog-services';
 import { JsonLd } from '@/components/JsonLd';
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
+import { site } from '@/content/site';
 import styles from '../Blog.module.css';
 import homeStyles from '@/components/sections/Home.module.css';
 
@@ -16,6 +18,26 @@ type Params = { slug: string };
 export async function generateStaticParams(): Promise<Params[]> {
   const posts = await getAllPosts();
   return posts.map((post) => ({ slug: post.slug }));
+}
+
+/**
+ * The site's share images, named here because a page's own `openGraph` replaces
+ * the one the opengraph-image files fill in. The posts' own pictures are 300px
+ * wide, too small for a link preview.
+ */
+function shareImage(topic: BlogTopic) {
+  const size = { width: 1200, height: 630 };
+  return topic === 'zabiegi'
+    ? {
+        url: '/modelowanie-sylwetki/opengraph-image.jpg',
+        alt: 'Urządzenie i leżanka w strefie zabiegowej poradni W Dobrej Formie w Węgrowie',
+        ...size,
+      }
+    : {
+        url: '/opengraph-image.jpg',
+        alt: 'Mgr inż. Magdalena Skolimowska w gabinecie poradni dietetycznej W Dobrej Formie w Węgrowie',
+        ...size,
+      };
 }
 
 export async function generateMetadata({
@@ -28,15 +50,18 @@ export async function generateMetadata({
   if (!post) return {};
 
   return {
-    title: post.title,
-    description: post.excerpt.slice(0, 160),
+    title: post.seoTitle ?? post.title,
+    description: metaDescription(post.excerpt),
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: 'article',
+      locale: site.locale,
+      siteName: site.name,
+      url: `/blog/${post.slug}`,
       title: post.title,
-      description: post.excerpt.slice(0, 160),
       publishedTime: post.date,
       modifiedTime: post.updated,
+      images: [shareImage(post.topic)],
     },
   };
 }
@@ -47,7 +72,8 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
   if (!post) notFound();
 
   const all = await getAllPosts();
-  const related = all.filter((entry) => entry.slug !== post.slug).slice(0, 3);
+  const related = relatedPosts(post, all);
+  const service = serviceForPost(post);
   const archived = isArchived(post);
 
   return (
@@ -77,6 +103,20 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
         <Reveal>
           <Markdown source={post.content} />
         </Reveal>
+
+        <aside
+          className={`${styles.service} ${service.line === 'zabiegi' ? styles.servicePlum : ''}`}
+          aria-labelledby="usluga"
+        >
+          <h2 id="usluga" className={styles.title}>
+            {service.title}
+          </h2>
+          <p className={styles.serviceText}>{service.text}</p>
+          <Link href={service.href} className={styles.serviceLink}>
+            {service.cta}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Link>
+        </aside>
       </Section>
 
       <Section tone="alt" aria-labelledby="powiazane">

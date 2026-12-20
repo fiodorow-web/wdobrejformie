@@ -8,6 +8,9 @@ import styles from './GoogleReview.module.css';
  * the same review form as the stand's QR code and NFC tag. On a phone the
  * button is the way in; on a computer the QR code lets the visitor finish on
  * the phone, where they are usually signed in to Google.
+ *
+ * Never offer anything in return for a review here: Google forbids discounts and
+ * free services for reviews and removes them (support.google.com/contributionpolicy/answer/7400114).
  */
 export function GoogleReview() {
   return (
@@ -20,7 +23,8 @@ export function GoogleReview() {
         </div>
         <h3 className={styles.title}>Oceń nas w Google</h3>
         <p className={styles.lead}>
-          Zostaw nam swoją opinię i odbierz <strong>rabat 20%</strong>.
+          Jesteś naszym Pacjentem? Napisz, jak oceniasz współpracę z poradnią. Każda szczera opinia
+          pomaga innym wybrać specjalistę.
         </p>
         <p className={styles.note}>
           Do dodania opinii potrzebne jest konto Google. W gabinecie wystarczy zbliżyć telefon do

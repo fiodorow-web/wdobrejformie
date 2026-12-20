@@ -24,20 +24,21 @@ const staticRoutes: Array<{ path: string; priority: number; changeFrequency: 'we
   { path: '/polityka-prywatnosci', priority: 0.2, changeFrequency: 'yearly' },
 ];
 
+/*
+ * Only the posts carry lastModified: their front matter has a real date. Google
+ * stops trusting the field when every page claims to have changed on build day.
+ */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date();
   const posts = await getAllPosts();
 
   return [
     ...staticRoutes.map((route) => ({
       url: `${site.url}${route.path}`,
-      lastModified: now,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
     ...treatments.map((treatment) => ({
       url: `${site.url}/modelowanie-sylwetki/${treatment.slug}`,
-      lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     })),

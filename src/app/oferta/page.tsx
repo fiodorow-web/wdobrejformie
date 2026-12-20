@@ -52,6 +52,7 @@ export default function OfferPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Oferta"
         title="Dwie drogi, jeden cel"
         lead="Dietetyka pracuje nad tym, co jesz i jak się czujesz. Strefa zabiegowa modeluje sylwetkę tam, gdzie sama dieta działa najwolniej. Możesz korzystać z jednej albo z obu."

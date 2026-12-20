@@ -43,18 +43,30 @@ export function PageHeader({
   eyebrowTone,
   title,
   lead,
+  topic,
   children,
 }: {
   eyebrow?: string;
   eyebrowTone?: EyebrowTone;
   title: string;
+  /**
+   * The eyebrow names what the page is about ("Cennik") and the title does not
+   * ("Przejrzyste ceny, bez zaskoczeń"). Puts both in the H1; looks the same.
+   */
+  topic?: boolean;
   lead?: string;
   children?: ReactNode;
 }) {
   return (
     <header className={`container ${styles.pageHeader}`}>
-      {eyebrow && <Eyebrow tone={eyebrowTone}>{eyebrow}</Eyebrow>}
+      {eyebrow && !topic && <Eyebrow tone={eyebrowTone}>{eyebrow}</Eyebrow>}
       <h1 className={styles.pageTitle}>
+        {eyebrow && topic && (
+          <>
+            <Eyebrow tone={eyebrowTone}>{eyebrow}</Eyebrow>
+            <span className="visually-hidden">: </span>
+          </>
+        )}
         <SplitWords>{title}</SplitWords>
       </h1>
       {lead && <p className={styles.pageLead}>{lead}</p>}

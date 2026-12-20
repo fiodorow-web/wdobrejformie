@@ -10,9 +10,9 @@ import planZywieniowy from '@/assets/photos/plan-zywieniowy-wydruk.webp';
 import jadlospis from '@/assets/photos/ukladanie-jadlospisu-w-poradni.webp';
 
 export const metadata: Metadata = {
-  title: 'Plany żywieniowe — indywidualne jadłospisy od 180 zł',
+  title: 'Indywidualny jadłospis od 180 zł',
   description:
-    '7-dniowy jadłospis z gramaturą, przepisami i listą zakupów na cały tydzień. Bez suplementów, wyłącznie z produktów dostępnych w każdym sklepie. Poradnia W Dobrej Formie, Węgrów.',
+    'Indywidualny jadłospis na 7 dni z gramaturą, przepisami i listą zakupów. Bez suplementów, z produktów dostępnych w każdym sklepie. Od 180 zł.',
   alternates: { canonical: '/plany-zywieniowe' },
 };
 
@@ -20,6 +20,7 @@ export default function MealPlansPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Plany żywieniowe"
         title="Jadłospis, który da się utrzymać"
         lead="Układamy go z produktów, które już jesz i które kupisz w każdym sklepie. Bez suplementów, bez ważenia wszystkiego na wadze i bez potraw, na które nie masz czasu."

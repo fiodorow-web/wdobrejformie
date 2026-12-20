@@ -27,6 +27,7 @@ export default function TransformationsPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Metamorfozy"
         title="Efekty naszych Pacjentów"
         lead="Zdjęcia przed i po oraz wyniki pomiarów — po diecie, zabiegach modelowania sylwetki albo połączeniu obu."

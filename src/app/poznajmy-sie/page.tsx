@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import { Badge, Button, Card, ImageSlot, Reveal, Section } from '@/components/ds';
 import { Body, PageHeader, prose } from '@/components/sections/Prose';
 import { team } from '@/content/team';
+import { JsonLd } from '@/components/JsonLd';
+import { teamJsonLd } from '@/lib/jsonld';
 import { SIZE_HALF } from '@/lib/image-sizes';
 import styles from './Team.module.css';
 
 export const metadata: Metadata = {
-  title: 'Poznajmy się — Magdalena Skolimowska i Katarzyna Tyszko',
+  title: 'Magdalena Skolimowska i Katarzyna Tyszko',
   description:
-    'Poradnię prowadzi mgr inż. Magdalena Skolimowska — dietetyk z praktyką od 2010 roku, absolwentka SGGW, specjalista SOIT. Strefę zabiegową prowadzi mgr Katarzyna Tyszko, magister fizjoterapii.',
+    'Mgr inż. Magdalena Skolimowska, dietetyk z praktyką od 2010 roku i specjalista SOIT, oraz mgr Katarzyna Tyszko, magister fizjoterapii. Poznaj nas.',
   alternates: { canonical: '/poznajmy-sie' },
 };
 
@@ -16,6 +18,7 @@ export default function TeamPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Poznajmy się"
         title="Dwie specjalistki, jedno podejście"
         lead="Bez oceniania i bez list zakazów. Pracujemy z tym, jak wygląda Twoje życie — a nie z tym, jak powinno wyglądać w teorii."
@@ -120,6 +123,8 @@ export default function TeamPage() {
           </Button>
         </div>
       </Section>
+
+      <JsonLd data={teamJsonLd()} />
     </>
   );
 }

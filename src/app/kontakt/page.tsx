@@ -13,7 +13,7 @@ import gabinet from '@/assets/photos/gabinet-dietetyczny-wegrow-2026.webp';
 export const metadata: Metadata = {
   title: 'Kontakt — Węgrów, ul. Staszica 4',
   description:
-    'Poradnia dietetyczna W Dobrej Formie, Węgrów, ul. Staszica 4, I piętro. Telefon +48 516 462 624, poniedziałek–piątek 8:00–18:00. Konsultacje stacjonarne i on-line.',
+    'Gabinet w Węgrowie, ul. Staszica 4, I piętro. Telefon +48 516 462 624, poniedziałek–piątek 8:00–18:00. Umów wizytę stacjonarną lub on-line.',
   alternates: { canonical: '/kontakt' },
 };
 
@@ -25,6 +25,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Kontakt"
         title="Napisz albo zadzwoń"
         lead="Odpowiadamy na wiadomości najszybciej, jak to możliwe. Jeśli chcesz skorzystać z oferty on-line, wybierz temat „on-line” — odezwiemy się w ciągu 24 godzin."

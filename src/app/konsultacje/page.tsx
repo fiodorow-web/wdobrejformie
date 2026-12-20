@@ -13,7 +13,7 @@ import centymetr from '@/assets/photos/centymetr-krawiecki-w-dloniach.webp';
 export const metadata: Metadata = {
   title: 'Konsultacje dietetyczne — Węgrów i on-line',
   description:
-    'Jak wygląda współpraca z dietetykiem: konsultacja wstępna z badaniem składu ciała, jadłospis, wizyty kontrolne i plan stabilizacji. Także przy insulinooporności, Hashimoto i SIBO.',
+    'Konsultacja dietetyczna w Węgrowie i on-line: wywiad, badanie składu ciała, plan działania. Także przy insulinooporności, Hashimoto i SIBO. Pierwsza: 180 zł.',
   alternates: { canonical: '/konsultacje' },
 };
 
@@ -21,6 +21,7 @@ export default function ConsultationsPage() {
   return (
     <>
       <PageHeader
+        topic
         eyebrow="Konsultacje"
         title="Współpraca, która dopasowuje się do Twojego dnia"
         lead="Nie dostaniesz listy zakazów ani diety, której nie da się utrzymać. Zaczynamy od rozmowy o tym, jak realnie wygląda Twoje jedzenie — i budujemy plan wokół tego."

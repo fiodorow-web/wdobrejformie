@@ -34,10 +34,7 @@ export const promotions: Promotion[] = [
     title: 'Siódme badanie składu ciała gratis',
     line: 'dietetyka',
     summary: 'Jedna analiza kosztuje 50 zł. Siódmy pomiar otrzymujesz od nas za darmo.',
-    details: [
-      'Zbieramy Twoje pomiary — siódmy jest bezpłatny.',
-      'Bezpłatny pomiar otrzymasz również w zamian za napisanie opinii o poradni.',
-    ],
+    details: ['Zbieramy Twoje pomiary — siódmy jest bezpłatny.'],
   },
   {
     title: 'Im dłużej, tym taniej',
