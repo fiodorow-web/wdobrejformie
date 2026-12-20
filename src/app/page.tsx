@@ -16,7 +16,6 @@ import {
 } from '@/components/ds';
 import type { HeroSlide } from '@/components/ds';
 import { Body, SectionHead, prose } from '@/components/sections/Prose';
-import { Marquee } from '@/components/sections/Marquee';
 import { FacebookFeed } from '@/components/sections/FacebookFeed';
 import { GoogleReview } from '@/components/sections/GoogleReview';
 import { SIZE_QUARTER, SIZE_HALF } from '@/lib/image-sizes';
@@ -143,17 +142,6 @@ const stats = [
   { value: '2', label: 'obszary: dietetyka i modelowanie sylwetki' },
 ];
 
-const marqueeItems = [
-  'Odchudzanie',
-  'Jadłospisy indywidualne',
-  'Analiza składu ciała',
-  'Insulinooporność',
-  'Hashimoto',
-  'SIBO',
-  'Modelowanie sylwetki',
-  'Konsultacje on-line',
-];
-
 /** Two headline stories for the home page; the rest live on /metamorfozy. */
 const featuredStories = transformations.filter((story) => ['pawel', 'hanna'].includes(story.slug));
 
@@ -209,8 +197,6 @@ export default function HomePage() {
           </Reveal>
         </div>
       </Section>
-
-      <Marquee items={marqueeItems} />
 
       <Section tone="alt" aria-labelledby="uslugi">
         <SectionHead
