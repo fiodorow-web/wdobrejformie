@@ -76,10 +76,18 @@ scripts/                 migracja i audyty
 
 ## Wdrożenie
 
-1. Podłącz repozytorium do Vercela (framework wykrywa się sam).
-2. Ustaw zmienne z `.env.example` w ustawieniach projektu.
-3. Zweryfikuj domenę w Resend (rekordy SPF/DKIM w DNS).
-4. **Przed przełączeniem DNS** rozstrzygnij kwestię sklepu — patrz niżej.
+Repozytorium jest podłączone do Vercela: każdy push na `main` publikuje stronę
+na https://wdobrejformie.net (podgląd: https://wdobrejformie-xi.vercel.app).
+
+- **Zmienne** z `.env.example` ustawia się w projekcie na Vercelu. Po zmianie
+  potrzebny jest ponowny deploy. Formularz wymaga też domeny zweryfikowanej
+  w Resend (rekordy SPF/DKIM w DNS).
+- **DNS** jest w SeoHost. Na Vercela wskazują tylko rekord A domeny głównej
+  i CNAME `www`. Rekordów `MX`, `mail`, `smtp`, `pop` i `TXT` nie ruszaj ani nie
+  przenoś serwerów nazw — poczta domeny nadal działa na serwerze SeoHost.
+- **Stary WordPress** nie jest już dostępny pod domeną, więc `migrate:blog`,
+  `verify:coverage` i `verify:redirects` nie pobiorą z niego danych. Ostatni
+  pełny przebieg `verify:redirects` (194 adresy, 2026-12-20) był bez błędów.
 
 ## Otwarte kwestie
 
@@ -100,6 +108,6 @@ Wymagają decyzji klientki przed uruchomieniem produkcyjnym:
 
 ## Czego brakuje w materiałach
 
-Portret Magdaleny i Katarzyny · zdjęcia metamorfoz wraz ze zgodami pacjentów na
-publikację · filmy z zabiegów. Do czasu ich dostarczenia w tych miejscach
-renderują się opisane placeholdery (`ImageSlot`, `VideoSlot`), nie puste dziury.
+Portrety, zdjęcia metamorfoz i filmy z zabiegów są już na stronie. Do potwierdzenia
+pozostają zgody pacjentów na publikację zdjęć metamorfoz. Gdy brakuje zdjęcia,
+`ImageSlot` renderuje opisany placeholder, nie pustą dziurę.

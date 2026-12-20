@@ -26,6 +26,9 @@ const pageRedirects: Array<{ from: string; to: string }> = [
 
   // --- Blog taxonomy ---
   { from: '/category/artykuly', to: '/blog' },
+  // 134 tag archives, most of them in the old sitemap. The new blog has no tags,
+  // so they all land on the post list.
+  { from: '/tag/:slug', to: '/blog' },
 
   // --- Legal ---
   { from: '/cookies', to: '/polityka-prywatnosci' },

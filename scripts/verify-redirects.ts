@@ -28,6 +28,7 @@ async function collectOldPaths(): Promise<Row[]> {
   for (const [type, source] of [
     ['pages', 'page'],
     ['posts', 'post'],
+    ['tags', 'tag'],
   ] as const) {
     for (let page = 1; ; page += 1) {
       const response = await fetch(`${WP}/${type}?per_page=100&page=${page}&_fields=link`);
