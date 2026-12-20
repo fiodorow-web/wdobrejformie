@@ -66,6 +66,7 @@ export default async function PrivacyPage() {
           <Body
             paragraphs={[
               'Dane z formularza kontaktowego przetwarzamy wyłącznie po to, żeby odpowiedzieć na Twoją wiadomość — na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO).',
+              'Dane z formularza żywieniowego, w tym dane o zdrowiu, przetwarzamy po to, żeby przygotować konsultację i opracować dietę — na podstawie Twojej wyraźnej zgody (art. 9 ust. 2 lit. a RODO).',
               'Dane Pacjentów korzystających z konsultacji przetwarzamy w celu wykonania umowy o świadczenie usług dietetycznych (art. 6 ust. 1 lit. b RODO). Dane o stanie zdrowia, niezbędne do opracowania jadłospisu, przetwarzamy na podstawie Twojej wyraźnej zgody.',
             ]}
           />
@@ -81,7 +82,7 @@ export default async function PrivacyPage() {
           <h3>Komu przekazujemy dane</h3>
           <Body
             paragraphs={[
-              'Korzystamy z zewnętrznych dostawców, którzy przetwarzają dane w naszym imieniu: hostingu strony, usługi wysyłki poczty obsługującej formularz kontaktowy, ochrony antyspamowej oraz panelu pacjenta, w którym udostępniamy jadłospisy. Nie sprzedajemy danych i nie przekazujemy ich w celach marketingowych.',
+              'Korzystamy z zewnętrznych dostawców, którzy przetwarzają dane w naszym imieniu: hostingu strony, usługi wysyłki poczty obsługującej formularz kontaktowy i formularz żywieniowy, ochrony antyspamowej oraz panelu pacjenta, w którym udostępniamy jadłospisy. Nie sprzedajemy danych i nie przekazujemy ich w celach marketingowych.',
             ]}
           />
 

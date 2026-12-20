@@ -1,0 +1,419 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+/* ---- Step list: desktop only, phones get the progress bar in the card ---- */
+.steps {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .steps {
+    display: block;
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-8));
+  }
+}
+
+.steps ol {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.stepLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stepLink:hover:not(:disabled) {
+  background: var(--color-accent-tint);
+}
+
+.stepLink:disabled {
+  cursor: default;
+}
+
+.stepLink[aria-current] {
+  background: var(--color-accent-tint);
+  color: var(--green-900);
+}
+
+.stepNumber {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-bold);
+}
+
+.stepLink:not(:disabled) .stepNumber {
+  border-color: var(--color-cta);
+  color: var(--color-cta);
+}
+
+.stepLink[aria-current] .stepNumber {
+  background: var(--color-cta);
+  color: var(--color-on-accent);
+}
+
+/* ---- Card ---- */
+.card,
+.done {
+  padding: var(--space-6) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+@media (min-width: 640px) {
+  .card,
+  .done {
+    padding: var(--space-10);
+  }
+}
+
+.progress {
+  margin-bottom: var(--space-6);
+}
+
+.progressText {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-cta);
+}
+
+.track {
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-tint-strong);
+  overflow: hidden;
+}
+
+.track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-cta);
+  transition: width 420ms var(--ease-standard);
+}
+
+.stepTitle {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-extrabold);
+  /* Focus lands here on every step; keep it clear of the sticky bar. */
+  scroll-margin-top: calc(var(--nav-height) + var(--space-20));
+}
+
+.stepTitle:focus-visible {
+  outline: none;
+}
+
+.stepLead {
+  margin-top: var(--space-2);
+  max-width: 60ch;
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ---- Questions ---- */
+.questions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 560px) {
+  .questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .questions > :not(.half) {
+    grid-column: 1 / -1;
+  }
+}
+
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-primary);
+}
+
+.required {
+  color: var(--color-accent);
+}
+
+.hint {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-muted);
+}
+
+/* ---- Chips ---- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  position: relative;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+/* Covers the chip rather than hiding in a corner, so taps and focus land on it. */
+.chip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.chip span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  color: var(--color-text-primary);
+  transition:
+    background var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 6px;
+  color: var(--color-on-accent);
+}
+
+.chip input[type='radio'] + span .mark {
+  border-radius: var(--radius-pill);
+}
+
+.chip input:checked + span .mark {
+  border-color: var(--color-cta);
+  background: var(--color-cta);
+}
+
+.chip:hover input:not(:disabled) + span {
+  border-color: var(--color-cta);
+}
+
+.chip input:checked + span {
+  border-color: var(--color-cta);
+  background: var(--color-accent-tint-strong);
+  color: var(--green-900);
+}
+
+.chip input:focus-visible + span {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.chip:has(input:disabled) {
+  cursor: not-allowed;
+}
+
+.chip input:disabled + span {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+}
+
+.detail {
+  margin-top: var(--space-4);
+}
+
+/* ---- Meals grid ---- */
+.grid {
+  border-top: 1px solid var(--color-border);
+}
+
+.gridRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.gridRow > span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+/* ---- Birth date ---- */
+.date {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 6rem;
+  gap: var(--space-3);
+  max-width: 26rem;
+}
+
+.date label > span {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+/* Same look as .control in ds/Field.module.css, sized for three in a row. */
+.dateControl {
+  width: 100%;
+  height: 52px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--text-base);
+}
+
+.dateControl:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-tint);
+}
+
+.dateControl[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.error {
+  display: block;
+  margin-top: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--fw-semibold);
+  color: var(--color-danger);
+}
+
+/* ---- Consents, messages, buttons ---- */
+.consents {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-tint);
+}
+
+.consents[hidden] {
+  display: none;
+}
+
+.consents a {
+  color: var(--color-cta);
+  text-decoration: underline;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.failure {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid #f3cfc9;
+  border-radius: var(--radius-sm);
+  background: #fdf1ef;
+  color: var(--color-danger);
+  font-size: var(--text-sm);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+/* "Dalej" keeps its place on the right even on the first step, where it is alone. */
+.actions > :last-child {
+  margin-left: auto;
+}
+
+/* On a phone "Wyślij formularz" does not fit beside "Wstecz": both fill the row,
+   and when they wrap the main one goes on top. */
+@media (max-width: 479px) {
+  .actions {
+    flex-wrap: wrap-reverse;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+/* ---- Sent ---- */
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+
+.doneIcon {
+  color: var(--color-cta);
+}

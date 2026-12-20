@@ -16,6 +16,8 @@ export interface ButtonProps {
   /** Inverts the secondary variant for use on dark surfaces. */
   onDark?: boolean;
   type?: ComponentProps<'button'>['type'];
+  /** Only for real buttons; ignored when `href` makes this a link. */
+  onClick?: ComponentProps<'button'>['onClick'];
   className?: string;
   style?: CSSProperties;
 }
@@ -32,6 +34,7 @@ export function Button({
   disabled,
   onDark,
   type = 'button',
+  onClick,
   className,
   style,
 }: ButtonProps) {
@@ -73,7 +76,13 @@ export function Button({
   }
 
   return (
-    <button type={type} className={classes} style={style} disabled={disabled}>
+    <button
+      type={type}
+      className={classes}
+      style={style}
+      disabled={disabled}
+      onClick={onClick}
+    >
       {children}
     </button>
   );

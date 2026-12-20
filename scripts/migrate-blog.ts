@@ -28,7 +28,7 @@ const LEGAL_DIR = join(process.cwd(), 'content', 'legal');
 const IMAGE_DIR = join(process.cwd(), 'public', 'blog');
 
 /** Pages that carry legal text we must preserve word for word. */
-const LEGAL_PAGES = ['regulamin', 'cookies', 'formularz-zywieniowy'];
+const LEGAL_PAGES = ['regulamin', 'cookies'];
 
 interface WpPost {
   id: number;

@@ -174,3 +174,59 @@ test.describe('contact form', () => {
     await expect(page.getByRole('button', { name: 'Wyślij wiadomość' })).toBeVisible();
   });
 });
+
+test.describe('nutrition form', () => {
+  /** Fills the required first step and moves on to the second. */
+  async function fillFirstStep(page: import('@playwright/test').Page) {
+    await page.goto('/formularz-zywieniowy');
+    await page.getByLabel('Imię i nazwisko').fill('Jan Testowy');
+    await page.getByLabel('Numer telefonu').fill('500 600 700');
+    await page.getByLabel('Aktualna waga').fill('82,5');
+    await page.getByLabel('Wzrost').fill('180');
+    await page.getByLabel('Dzień').fill('7');
+    await page.getByLabel('Miesiąc').selectOption('marca');
+    await page.getByLabel('Rok').fill('1988');
+    await page.getByRole('button', { name: 'Dalej' }).click();
+    await expect(page.getByRole('heading', { name: 'Cel i zdrowie' })).toBeFocused();
+  }
+
+  test('asks for the required details before moving on', async ({ page }) => {
+    await page.goto('/formularz-zywieniowy');
+    await page.getByRole('button', { name: 'Dalej' }).click();
+
+    await expect(page.getByRole('heading', { name: 'O Tobie' })).toBeVisible();
+    await expect(page.getByLabel('Imię i nazwisko')).toBeFocused();
+    await expect(page.getByText('Uzupełnij to pole.')).toHaveCount(4);
+    await expect(page.getByText('Podaj datę urodzenia.')).toBeVisible();
+  });
+
+  test('keeps the answers after a page reload', async ({ page }) => {
+    await fillFirstStep(page);
+    await page.getByRole('checkbox', { name: 'Hashimoto' }).check();
+    await page.reload();
+
+    await expect(page.getByRole('heading', { name: 'Cel i zdrowie' })).toBeVisible();
+    await expect(page.getByRole('checkbox', { name: 'Hashimoto' })).toBeChecked();
+    await page.getByRole('button', { name: 'Wstecz' }).click();
+    await expect(page.getByLabel('Imię i nazwisko')).toHaveValue('Jan Testowy');
+  });
+
+  test('allows at most two goals', async ({ page }) => {
+    await fillFirstStep(page);
+    await page.getByRole('checkbox', { name: 'Redukcja masy ciała' }).check();
+    await page.getByRole('checkbox', { name: 'Wspomaganie treningu' }).check();
+    await expect(page.getByRole('checkbox', { name: 'Dieta w schorzeniach' })).toBeDisabled();
+  });
+
+  test('refuses to send without the consents', async ({ page }) => {
+    await fillFirstStep(page);
+    for (let step = 2; step < 7; step += 1) {
+      await page.getByRole('button', { name: 'Dalej' }).click();
+    }
+    await page.getByRole('button', { name: 'Wyślij formularz' }).click();
+
+    await expect(page.getByText('Zaakceptuj regulamin, żeby wysłać formularz.')).toBeVisible();
+    await expect(page.getByText('Bez tej zgody nie możemy przyjąć formularza.')).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Wyślij formularz' })).toBeVisible();
+  });
+});

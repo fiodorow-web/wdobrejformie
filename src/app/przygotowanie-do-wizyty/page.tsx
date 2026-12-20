@@ -126,10 +126,7 @@ export default function VisitPreparationPage() {
                 ze sobą na wizytę.
               </p>
               <div className={prose.actions} style={{ marginTop: 'var(--space-5)' }}>
-                <Button href={site.nutritionForm.online}>
-                  Wypełnij online
-                  <span className="visually-hidden"> (otwiera się w nowej karcie)</span>
-                </Button>
+                <Button href="/formularz-zywieniowy">Wypełnij online</Button>
                 <Button href={site.nutritionForm.pdf} variant="secondary">
                   Pobierz do druku (PDF)
                   <span className="visually-hidden"> (otwiera się w nowej karcie)</span>

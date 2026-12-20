@@ -1,0 +1,15 @@
+.cardTitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.cardText {
+  margin-bottom: var(--space-5);
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+.cardText a {
+  color: var(--color-cta);
+  overflow-wrap: anywhere;
+}

@@ -17,7 +17,7 @@ od nowa; twardym wymogiem było, żeby żadna treść ze starej witryny nie zgin
 | Ikony | lucide-react |
 | Font | Manrope, self-hosted przez `next/font` |
 | Treść | typowane moduły TS w `src/content/`, blog i strony prawne w MDX |
-| Formularz | Server Action + Zod + Resend + Cloudflare Turnstile |
+| Formularze | Server Action + Resend + Cloudflare Turnstile; pytania ankiety żywieniowej w `src/content/nutrition-form.ts` |
 | Testy | Playwright (Chrome + mobilny WebKit) + axe-core |
 | Hosting | Vercel |
 
@@ -57,7 +57,7 @@ src/
 ├── lib/                 JSON-LD, walidacja, przekierowania, blog
 └── styles/              tokens.css, base.css
 content/blog/            28 wpisów w MDX + manifest migracji
-content/legal/           regulamin, cookies, formularz żywieniowy
+content/legal/           regulamin, cookies
 scripts/                 migracja i audyty
 ```
 
